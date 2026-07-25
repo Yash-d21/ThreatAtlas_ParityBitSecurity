@@ -95,16 +95,16 @@ const STYLES = `
 
 /* Giant Background Text Masking */
 .footer-giant-bg-text {
-  font-size: 22vw;
+  font-size: 16vw;
   line-height: 0.75;
   font-weight: 900;
-  letter-spacing: -0.05em;
+  letter-spacing: -0.04em;
   color: transparent;
-  -webkit-text-stroke: 1.5px rgba(139, 61, 255, 0.35);
-  background: linear-gradient(180deg, rgba(139, 61, 255, 0.28) 0%, rgba(139, 61, 255, 0.04) 85%);
+  -webkit-text-stroke: 1.3px rgba(139, 61, 255, 0.3);
+  background: linear-gradient(180deg, rgba(139, 61, 255, 0.22) 0%, rgba(139, 61, 255, 0.03) 85%);
   -webkit-background-clip: text;
   background-clip: text;
-  filter: drop-shadow(0 0 35px rgba(139, 61, 255, 0.3));
+  filter: drop-shadow(0 0 25px rgba(139, 61, 255, 0.25));
 }
 `;
 
