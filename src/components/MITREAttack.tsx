@@ -1,0 +1,104 @@
+/**
+ * @license
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+import { ShieldAlert, Award, ArrowRight, Grid, Layout } from 'lucide-react';
+
+interface MITREAttackProps {
+  isTab?: boolean;
+}
+
+import mitreImg from '../../mITRE.png';
+
+export function MITREVisual() {
+  return (
+    <div className="relative rounded-2xl overflow-hidden border border-white/15 bg-[#080312] shadow-[0_20px_50px_rgba(0,0,0,0.8)] group">
+      <div className="absolute inset-0 bg-gradient-to-tr from-brand-accent/10 via-transparent to-transparent opacity-40 pointer-events-none z-10" />
+      <img 
+        src={mitreImg} 
+        alt="MITRE ATT&CK Matrix Report" 
+        className="w-full h-auto object-cover rounded-2xl transition-transform duration-500 group-hover:scale-[1.02]"
+      />
+    </div>
+  );
+}
+
+export function MITREText() {
+  return (
+    <div className="space-y-3">
+      <div>
+        <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-brand-accent/15 border border-brand-accent/30 text-brand-accent text-[10px] font-mono font-semibold uppercase tracking-wider mb-2">
+          <Grid className="w-3 h-3" /> ATT&CK Intelligence
+        </div>
+        <h3 className="text-xl md:text-2xl lg:text-3xl font-display font-semibold text-white tracking-tight leading-[1.15]">
+          10,000+ TTP strategies with defensive countermeasures.
+        </h3>
+        <p className="text-gray-400 text-xs leading-relaxed mt-1.5 font-normal">
+          Maps over 10,000 strategy combinations, providing tactical execution details and direct links to official MITRE pages.
+        </p>
+      </div>
+
+      <div className="space-y-2.5 pt-2.5 border-t border-white/10">
+        <div className="flex items-start gap-2.5">
+          <div className="p-1.5 bg-brand-accent/15 text-brand-accent rounded-lg shrink-0 border border-brand-accent/20">
+            <Layout className="w-4 h-4" />
+          </div>
+          <div>
+            <span className="text-xs md:text-sm font-semibold text-white block">Industry-Specific Threat Group Mapping</span>
+            <span className="text-[11px] text-gray-400 block leading-relaxed mt-0.5">
+              Input your sector (e.g., Healthcare) to discover threat groups targeting your industry.
+            </span>
+          </div>
+        </div>
+
+        <div className="flex items-start gap-2.5">
+          <div className="p-1.5 bg-brand-accent/15 text-brand-accent rounded-lg shrink-0 border border-brand-accent/20">
+            <Award className="w-4 h-4" />
+          </div>
+          <div>
+            <span className="text-xs md:text-sm font-semibold text-white block">Actionable Defensive Mechanisms</span>
+            <span className="text-[11px] text-gray-400 block leading-relaxed mt-0.5">
+              Generates concrete defensive countermeasures to neutralize specific threat actor behaviors.
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export default function MITREAttack({ isTab = false }: MITREAttackProps) {
+  const content = (
+    <div className={`grid grid-cols-1 ${isTab ? 'md:grid-cols-12 gap-5 md:gap-8' : 'lg:grid-cols-12 gap-8 lg:gap-12'} items-center w-full`}>
+      {/* Left Side: Copy */}
+      <div className={isTab ? 'md:col-span-5 space-y-3' : 'lg:col-span-7 space-y-6'}>
+        <MITREText />
+      </div>
+
+      {/* Right Side: Visual Feature Mockup */}
+      <div className={isTab ? 'md:col-span-7 hidden md:block' : 'lg:col-span-5 space-y-4'}>
+        <MITREVisual />
+      </div>
+    </div>
+  );
+
+  return isTab ? content : (
+    <section id="mitre-attack" className="py-24 bg-brand-dark border-b border-brand-border">
+      <div className="max-w-7xl mx-auto px-6">
+        <div className="text-center max-w-3xl mx-auto mb-16">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-accent/10 border border-brand-accent/20 text-brand-accent text-xs font-medium mb-4">
+            <Grid className="w-3.5 h-3.5" /> ATT&CK Mapping
+          </div>
+          <h2 className="text-3xl md:text-4xl font-display font-semibold tracking-tight text-white mb-4">
+            MITRE ATT&CK Intelligence Mapping
+          </h2>
+          <p className="text-gray-400 text-base leading-relaxed">
+            10,000+ TTPs consolidated from multiple sources into one platform. Each technique comes with defensive counter-mechanisms and direct links to the official MITRE mapping page. Enter your industry to automatically surface every threat group targeting your sector.
+          </p>
+        </div>
+        {content}
+      </div>
+    </section>
+  );
+}

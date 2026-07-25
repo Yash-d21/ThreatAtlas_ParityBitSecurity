@@ -1,0 +1,104 @@
+/**
+ * @license
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+import { ShieldCheck, Cpu, ArrowRight, Activity, ShieldAlert } from 'lucide-react';
+
+interface IOCProps {
+  isTab?: boolean;
+}
+
+import iocImg from '../../IOC.png';
+
+export function IOCVisual() {
+  return (
+    <div className="relative rounded-2xl overflow-hidden border border-white/15 bg-[#080312] shadow-[0_20px_50px_rgba(0,0,0,0.8)] group">
+      <div className="absolute inset-0 bg-gradient-to-tr from-brand-accent/10 via-transparent to-transparent opacity-40 pointer-events-none z-10" />
+      <img 
+        src={iocImg} 
+        alt="Detailed Threat Analysis Report" 
+        className="w-full h-auto object-cover rounded-2xl transition-transform duration-500 group-hover:scale-[1.02]"
+      />
+    </div>
+  );
+}
+
+export function IOCText() {
+  return (
+    <div className="space-y-3">
+      <div>
+        <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-brand-accent/15 border border-brand-accent/30 text-brand-accent text-[10px] font-mono font-semibold uppercase tracking-wider mb-2">
+          <Cpu className="w-3 h-3" /> IOC Intelligence
+        </div>
+        <h3 className="text-xl md:text-2xl lg:text-3xl font-display font-semibold text-white tracking-tight leading-[1.15]">
+          Paste any IOC. Get results in 5 seconds.
+        </h3>
+        <p className="text-gray-400 text-xs leading-relaxed mt-1.5 font-normal">
+          Input any indicator — IP address, domain, or hash. ATLAS queries 93+ global security vendors simultaneously and classifies the indicator within 5 seconds.
+        </p>
+      </div>
+
+      <div className="space-y-2.5 pt-2.5 border-t border-white/10">
+        <div className="flex items-start gap-2.5">
+          <div className="p-1.5 bg-brand-accent/15 text-brand-accent rounded-lg shrink-0 border border-brand-accent/20">
+            <ShieldCheck className="w-4 h-4" />
+          </div>
+          <div>
+            <span className="text-xs md:text-sm font-semibold text-white block">Multi-Vendor Analysis & Export</span>
+            <span className="text-[11px] text-gray-400 block leading-relaxed mt-0.5">
+              View detailed breakdowns of every vendor that flagged the indicator. All scan results are exportable.
+            </span>
+          </div>
+        </div>
+
+        <div className="flex items-start gap-2.5">
+          <div className="p-1.5 bg-brand-accent/15 text-brand-accent rounded-lg shrink-0 border border-brand-accent/20">
+            <Activity className="w-4 h-4" />
+          </div>
+          <div>
+            <span className="text-xs md:text-sm font-semibold text-white block">Threat Core & Private AI Summaries</span>
+            <span className="text-[11px] text-gray-400 block leading-relaxed mt-0.5">
+              AI analysis provides team-tailored impact assessments, hosted on-premise so zero data leaves your network.
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export default function IOCIntelligence({ isTab = false }: IOCProps) {
+  const content = (
+    <div className={`grid grid-cols-1 ${isTab ? 'md:grid-cols-12 gap-5 md:gap-8' : 'lg:grid-cols-12 gap-8 lg:gap-12'} items-center w-full`}>
+      {/* Left Side: Marketing Copy */}
+      <div className={isTab ? 'md:col-span-5 space-y-3' : 'lg:col-span-7 space-y-6'}>
+        <IOCText />
+      </div>
+
+      {/* Right Side: Mockup / Feature Visual */}
+      <div className={isTab ? 'md:col-span-7 hidden md:block' : 'lg:col-span-5 space-y-4'}>
+        <IOCVisual />
+      </div>
+    </div>
+  );
+
+  return isTab ? content : (
+    <section id="ioc-intel" className="py-24 bg-brand-dark border-b border-brand-border">
+      <div className="max-w-7xl mx-auto px-6">
+        <div className="text-center max-w-3xl mx-auto mb-16">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-accent/10 border border-brand-accent/20 text-brand-accent text-xs font-medium mb-4">
+            <Cpu className="w-3.5 h-3.5" /> Indicator Triage
+          </div>
+          <h2 className="text-3xl md:text-4xl font-display font-semibold tracking-tight text-white mb-4">
+            Unified IOC Triage in Under 5 Seconds
+          </h2>
+          <p className="text-gray-400 text-base leading-relaxed">
+            Drop any indicator — hash, IP, or domain — and ATLAS automatically queries 93+ global intelligence vendors, classifies the threat, and delivers AI-powered summaries tailored to your team. Replacing fragmented toolchains with one unified workflow.
+          </p>
+        </div>
+        {content}
+      </div>
+    </section>
+  );
+}

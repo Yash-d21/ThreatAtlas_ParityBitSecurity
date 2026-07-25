@@ -1,0 +1,104 @@
+/**
+ * @license
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+import { EyeOff, ShieldAlert, Sparkles, CheckCircle, ArrowRight } from 'lucide-react';
+
+interface DarkIntelligenceProps {
+  isTab?: boolean;
+}
+
+import darkwebImg from '../../darkweb.png';
+
+export function DarkVisual() {
+  return (
+    <div className="relative rounded-2xl overflow-hidden border border-white/15 bg-[#080312] shadow-[0_20px_50px_rgba(0,0,0,0.8)] group">
+      <div className="absolute inset-0 bg-gradient-to-tr from-brand-accent/10 via-transparent to-transparent opacity-40 pointer-events-none z-10" />
+      <img 
+        src={darkwebImg} 
+        alt="Dark Web Surveillance Report" 
+        className="w-full h-auto object-cover rounded-2xl transition-transform duration-500 group-hover:scale-[1.02]"
+      />
+    </div>
+  );
+}
+
+export function DarkText() {
+  return (
+    <div className="space-y-3">
+      <div>
+        <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-brand-accent/15 border border-brand-accent/30 text-brand-accent text-[10px] font-mono font-semibold uppercase tracking-wider mb-2">
+          <EyeOff className="w-3 h-3" /> Dark Intelligence
+        </div>
+        <h3 className="text-xl md:text-2xl lg:text-3xl font-display font-semibold text-white tracking-tight leading-[1.15]">
+          Live dark web & marketplace surveillance.
+        </h3>
+        <p className="text-gray-400 text-xs leading-relaxed mt-1.5 font-normal">
+          Deploy live crawlers across thousands of dark web marketplaces and forums to uncover exposed credentials and breach records.
+        </p>
+      </div>
+
+      <div className="space-y-2.5 pt-2.5 border-t border-white/10">
+        <div className="flex items-start gap-2.5">
+          <div className="p-1.5 bg-brand-accent/15 text-brand-accent rounded-lg shrink-0 border border-brand-accent/20">
+            <Sparkles className="w-4 h-4" />
+          </div>
+          <div>
+            <span className="text-xs md:text-sm font-semibold text-white block">Strict Admin & Organisation Scoping</span>
+            <span className="text-[11px] text-gray-400 block leading-relaxed mt-0.5">
+              Access is restricted strictly to admins and scoped exclusively to organization targets.
+            </span>
+          </div>
+        </div>
+
+        <div className="flex items-start gap-2.5">
+          <div className="p-1.5 bg-brand-accent/15 text-brand-accent rounded-lg shrink-0 border border-brand-accent/20">
+            <ShieldAlert className="w-4 h-4" />
+          </div>
+          <div>
+            <span className="text-xs md:text-sm font-semibold text-white block">Deep Leak & Breach Extraction</span>
+            <span className="text-[11px] text-gray-400 block leading-relaxed mt-0.5">
+              Surfaces detailed breach records including credential dumps and user activity.
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export default function DarkIntelligence({ isTab = false }: DarkIntelligenceProps) {
+  const content = (
+    <div className={`grid grid-cols-1 ${isTab ? 'md:grid-cols-12 gap-5 md:gap-8' : 'lg:grid-cols-12 gap-8 lg:gap-12'} items-center w-full`}>
+      {/* Left Side: Copy */}
+      <div className={isTab ? 'md:col-span-5 space-y-3' : 'lg:col-span-7 space-y-6'}>
+        <DarkText />
+      </div>
+
+      {/* Right Side: Mockup Visual */}
+      <div className={isTab ? 'md:col-span-7 hidden md:block' : 'lg:col-span-5 space-y-4'}>
+        <DarkVisual />
+      </div>
+    </div>
+  );
+
+  return isTab ? content : (
+    <section id="dark-web-intel" className="py-24 bg-brand-dark border-b border-brand-border">
+      <div className="max-w-7xl mx-auto px-6">
+        <div className="text-center max-w-3xl mx-auto mb-16">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-accent/10 border border-brand-accent/20 text-brand-accent text-xs font-medium mb-4">
+            <EyeOff className="w-3.5 h-3.5" /> Dark Web Intel
+          </div>
+          <h2 className="text-3xl md:text-4xl font-display font-semibold tracking-tight text-white mb-4">
+            Dark Web Surveillance at Scale
+          </h2>
+          <p className="text-gray-400 text-base leading-relaxed">
+            ATLAS crawlers monitor thousands of dark web marketplaces in real time. Search by name, email, or company to surface exposed credentials, breach records, and attacker activity — restricted to your organisation only.
+          </p>
+        </div>
+        {content}
+      </div>
+    </section>
+  );
+}
