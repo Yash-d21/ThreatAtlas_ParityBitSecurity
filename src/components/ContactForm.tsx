@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { MailIcon, PhoneIcon, MapPinIcon, RefreshCw, CheckCircle2, ArrowRight } from 'lucide-react';
+import { MailIcon, PhoneIcon, RefreshCw, CheckCircle2, ArrowRight } from 'lucide-react';
 import { ContactCard } from './ui/contact-card';
 import { Input } from './ui/input';
 import { Button } from './ui/button';
@@ -62,20 +62,14 @@ export default function ContactForm() {
           contactInfo={[
             {
               icon: MailIcon,
-              label: 'Direct Briefing Email',
-              value: 'intel@paritybitsecurity.com',
+              label: 'General & Support Email',
+              value: 'contact@paritybitsecurity.com',
             },
             {
               icon: PhoneIcon,
-              label: '24/7 SOC Hotline',
-              value: '+1 (800) 555-ATLAS',
+              label: 'Direct Line',
+              value: '+1 (204) 963-7230',
             },
-            {
-              icon: MapPinIcon,
-              label: 'HQ Address',
-              value: 'Winnipeg, MB, Canada',
-              className: 'col-span-2 md:col-span-1',
-            }
           ]}
         >
           {!submitted ? (

@@ -366,7 +366,7 @@ export function CinematicFooter() {
                 <div className="space-y-1 text-[11px] text-gray-400 font-medium pt-0.5">
                   <div className="hover:text-white transition-colors font-mono">+1 (204) 963-7230</div>
                   <div className="hover:text-white transition-colors">contact@paritybitsecurity.com</div>
-                  <div>Winnipeg, Canada</div>
+                  <div>Winnipeg, MB, Canada</div>
                   <div className="flex items-center gap-1.5 text-brand-accent pt-0.5">
                     <span className="w-1.5 h-1.5 rounded-full bg-brand-accent animate-pulse" />
                     <span className="font-mono text-[10px]">SOCs live · 24/7</span>

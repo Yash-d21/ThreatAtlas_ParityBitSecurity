@@ -15,53 +15,11 @@ import ContactForm from './components/ContactForm';
 import Dither from './components/Dither';
 import { ATLASFeatures } from './components/ATLASFeatures';
 
-const FeatureCard = ({ feature, index, scrollYProgress }: { feature: any, index: number, scrollYProgress: any }) => {
-  const v = useTransform(scrollYProgress, (p: number) => {
-    const clamped = Math.max(0, Math.min(1, p));
-    return clamped * 3;
-  });
-  const d = useTransform(v, (val: number) => index - val);
-
-  const y = useTransform(d, [-1, 0, 1, 2, 3], [-500, 0, 16, 32, 48]);
-  const scale = useTransform(d, [-1, 0, 1, 2, 3], [1.04, 1, 0.96, 0.92, 0.88]);
-  const opacity = useTransform(d, [-1, -0.2, 0, 1, 2, 3], [0, 0, 1, 0.9, 0.7, 0.5]);
-
-  return (
-    <motion.div
-      style={{ 
-        y, scale, opacity,
-        zIndex: 10 - index,
-        transformOrigin: 'top center'
-      }}
-      className="absolute inset-0 w-full rounded-2xl md:rounded-3xl border border-white/10 bg-[#0c0418]/95 backdrop-blur-3xl p-6 md:p-8 lg:p-10 shadow-[-20px_20px_60px_rgba(0,0,0,0.8)] overflow-hidden flex flex-col justify-center"
-    >
-      <div className="absolute -top-32 -right-32 w-96 h-96 bg-brand-accent/15 rounded-full blur-[100px] pointer-events-none" />
-      <div className="absolute -bottom-32 -left-32 w-96 h-96 bg-brand-accent/10 rounded-full blur-[100px] pointer-events-none" />
-      <feature.Component isTab={true} />
-    </motion.div>
-  );
-};
-
 export default function App() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [synonymIndex, setSynonymIndex] = useState(0);
   const [activeFeature, setActiveFeature] = useState(0);
   const heroRef = useRef<HTMLElement>(null);
-  
-  const targetRef = useRef<HTMLElement>(null);
-  
-  const { scrollYProgress } = useScroll({ 
-    target: targetRef,
-    offset: ["start start", "end end"]
-  });
-
-  useMotionValueEvent(scrollYProgress, "change", (latest) => {
-    const clamped = Math.max(0, Math.min(1, latest));
-    const index = Math.min(3, Math.max(0, Math.round(clamped * 3)));
-    if (index !== activeFeature) {
-      setActiveFeature(index);
-    }
-  });
 
   const synonyms = ['CONSOLIDATING', 'UNIFYING', 'CONVERGING', 'INTEGRATING'];
 
@@ -70,6 +28,14 @@ export default function App() {
       setSynonymIndex((prev) => (prev + 1) % synonyms.length);
     }, 2800);
     return () => clearInterval(interval);
+  }, []);
+
+  // Auto-rotate Operational Intelligence feature cards every 4 seconds
+  useEffect(() => {
+    const featureTimer = setInterval(() => {
+      setActiveFeature((prev) => (prev + 1) % 4);
+    }, 4000);
+    return () => clearInterval(featureTimer);
   }, []);
 
   const handleScroll = (id: string) => {
@@ -357,72 +323,62 @@ export default function App() {
         </div>
       </div>
 
-      {/* ── 3D Cards Sticky Section (Pills + Cards ONLY) ── */}
-      <section id="atlas-command-center" ref={targetRef} className="relative h-[300vh] bg-[#07030f]">
-        
-        {/* Sticky UI Container */}
-        <div className="sticky top-20 md:top-24 w-full flex flex-col justify-start border-b border-brand-border bg-[#07030f] pb-16 pt-4" style={{ backgroundImage: 'radial-gradient(ellipse 80% 60% at 50% 0%, rgba(139,61,255,0.12) 0%, transparent 70%)' }}>
-          {/* Background grid */}
-          <div className="absolute inset-0 opacity-[0.03]" style={{ backgroundImage: 'linear-gradient(rgba(139,61,255,0.5) 1px, transparent 1px), linear-gradient(90deg, rgba(139,61,255,0.5) 1px, transparent 1px)', backgroundSize: '60px 60px' }} />
-          {/* Top glow beam */}
-          <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[2px] bg-gradient-to-r from-transparent via-brand-accent to-transparent opacity-60" />
-          <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[400px] h-[120px] bg-brand-accent/10 blur-3xl rounded-full" />
+      {/* ── Operational Intelligence Auto-Rotating Section (Pills + Feature Panel) ── */}
+      <section id="atlas-command-center" className="relative bg-[#07030f] pb-20 pt-4 border-b border-brand-border" style={{ backgroundImage: 'radial-gradient(ellipse 80% 60% at 50% 0%, rgba(139,61,255,0.12) 0%, transparent 70%)' }}>
+        <style>{`
+          @keyframes opIntelProgress {
+            from { width: 0%; }
+            to { width: 100%; }
+          }
+        `}</style>
+        {/* Background grid */}
+        <div className="absolute inset-0 opacity-[0.03] pointer-events-none" style={{ backgroundImage: 'linear-gradient(rgba(139,61,255,0.5) 1px, transparent 1px), linear-gradient(90deg, rgba(139,61,255,0.5) 1px, transparent 1px)', backgroundSize: '60px 60px' }} />
+        {/* Top glow beam */}
+        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[2px] bg-gradient-to-r from-transparent via-brand-accent to-transparent opacity-60" />
+        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[400px] h-[120px] bg-brand-accent/10 blur-3xl rounded-full pointer-events-none" />
 
-          {/* Pill Bar */}
-          <div className="mb-6 w-full flex justify-center z-20">
-            <div className="inline-flex flex-wrap md:flex-nowrap justify-center items-center gap-1.5 p-1.5 rounded-full border border-white/10 bg-[#090414]/90 backdrop-blur-2xl shadow-[0_15px_40px_rgba(0,0,0,0.7)]">
-              {[
-                { id: 'ioc', title: 'IOC Intelligence', num: '01' },
-                { id: 'dark', title: 'Dark Web Surveillance', num: '02' },
-                { id: 'mitre', title: 'ATT&CK Matrix', num: '03' },
-                { id: 'extended', title: 'Extended Intel', num: '04' },
-              ].map((feature, idx) => (
-                <button
-                  key={feature.id}
-                  onClick={() => {
-                    if (targetRef.current) {
-                      const top = targetRef.current.offsetTop;
-                      const height = targetRef.current.offsetHeight;
-                      const windowHeight = window.innerHeight;
-                      const targetProgress = (idx / 3);
-                      const targetScroll = top + targetProgress * (height - windowHeight);
-                      window.scrollTo({ top: targetScroll, behavior: 'smooth' });
-                    }
-                  }}
-                  className={`group relative flex items-center gap-2 px-3 md:px-5 py-2 md:py-2.5 rounded-full transition-all duration-300 cursor-pointer ${activeFeature === idx
-                    ? 'bg-gradient-to-r from-brand-accent/30 via-brand-accent/20 to-brand-accent/10 border border-brand-accent/50 text-white shadow-[0_0_25px_rgba(139,61,255,0.3)]'
-                    : 'border border-transparent text-gray-400 hover:text-white hover:bg-white/[0.05]'
-                    }`}
-                >
-                  <span className={`text-[10px] font-mono font-bold tracking-wider px-1.5 py-0.5 rounded-md transition-colors ${activeFeature === idx ? 'bg-brand-accent/30 text-brand-accent' : 'bg-white/5 text-gray-500 group-hover:text-gray-300'
-                    }`}>
-                    {feature.num}
-                  </span>
-                  <span className="text-xs md:text-sm font-semibold tracking-tight whitespace-nowrap">
-                    {feature.title}
-                  </span>
-                  <span className={`w-1.5 h-1.5 shrink-0 rounded-full bg-brand-accent shadow-[0_0_8px_#8b3dff] transition-opacity duration-300 ${activeFeature === idx ? 'opacity-100 animate-pulse' : 'opacity-0'}`} />
-                </button>
-              ))}
-            </div>
+        {/* Pill Bar */}
+        <div className="mb-8 w-full flex justify-center z-20 px-6">
+          <div className="inline-flex flex-wrap justify-center items-center gap-1.5 p-1.5 rounded-full border border-white/10 bg-[#090414]/90 backdrop-blur-2xl shadow-[0_15px_40px_rgba(0,0,0,0.7)]">
+            {[
+              { id: 'ioc', title: 'IOC Intelligence', num: '01' },
+              { id: 'dark', title: 'Dark Web Surveillance', num: '02' },
+              { id: 'mitre', title: 'ATT&CK Matrix', num: '03' },
+              { id: 'extended', title: 'Extended Intel', num: '04' },
+            ].map((feature, idx) => (
+              <button
+                key={feature.id}
+                onClick={() => setActiveFeature(idx)}
+                className={`group relative flex items-center gap-2 px-3 md:px-5 py-2 md:py-2.5 rounded-full transition-all duration-300 cursor-pointer ${activeFeature === idx
+                  ? 'bg-gradient-to-r from-brand-accent/30 via-brand-accent/20 to-brand-accent/10 border border-brand-accent/50 text-white shadow-[0_0_25px_rgba(139,61,255,0.3)]'
+                  : 'border border-transparent text-gray-400 hover:text-white hover:bg-white/[0.05]'
+                  }`}
+              >
+                <span className={`text-[10px] font-mono font-bold tracking-wider px-1.5 py-0.5 rounded-md transition-colors ${activeFeature === idx ? 'bg-brand-accent/30 text-brand-accent' : 'bg-white/5 text-gray-500 group-hover:text-gray-300'
+                  }`}>
+                  {feature.num}
+                </span>
+                <span className="text-xs md:text-sm font-semibold tracking-tight whitespace-nowrap">
+                  {feature.title}
+                </span>
+                <span className={`w-1.5 h-1.5 shrink-0 rounded-full bg-brand-accent shadow-[0_0_8px_#8b3dff] transition-opacity duration-300 ${activeFeature === idx ? 'opacity-100 animate-pulse' : 'opacity-0'}`} />
+              </button>
+            ))}
           </div>
+        </div>
 
-          {/* 3D Stacking Feature Panel */}
-          <div className="relative flex-1 flex flex-col justify-start max-w-7xl mx-auto w-full px-6">
-            <div className="relative w-full max-w-6xl mx-auto h-[480px] md:h-[540px]">
-              {[
-                { id: 'ioc', Component: IOCIntelligence },
-                { id: 'dark', Component: DarkIntelligence },
-                { id: 'mitre', Component: MITREAttack },
-                { id: 'extended', Component: ExtendedIntelligence },
-              ].map((feature, index) => (
-                <FeatureCard 
-                  key={feature.id} 
-                  feature={feature} 
-                  index={index} 
-                  scrollYProgress={scrollYProgress} 
-                />
-              ))}
+        {/* Feature Display Panel */}
+        <div className="relative max-w-6xl mx-auto w-full px-6">
+          <div className="relative w-full rounded-2xl md:rounded-3xl border border-white/10 bg-[#0c0418]/95 backdrop-blur-3xl p-6 md:p-8 lg:p-10 shadow-[-20px_20px_60px_rgba(0,0,0,0.8)] overflow-hidden transition-all duration-500">
+            <div className="absolute -top-32 -right-32 w-96 h-96 bg-brand-accent/15 rounded-full blur-[100px] pointer-events-none" />
+            <div className="absolute -bottom-32 -left-32 w-96 h-96 bg-brand-accent/10 rounded-full blur-[100px] pointer-events-none" />
+
+            {/* Active Feature Component */}
+            <div key={activeFeature} className="transition-all duration-500">
+              {activeFeature === 0 && <IOCIntelligence isTab={true} />}
+              {activeFeature === 1 && <DarkIntelligence isTab={true} />}
+              {activeFeature === 2 && <MITREAttack isTab={true} />}
+              {activeFeature === 3 && <ExtendedIntelligence isTab={true} />}
             </div>
           </div>
         </div>

@@ -51,7 +51,7 @@ export function ContactCard({
 					<p className="text-gray-400 max-w-xl text-sm md:text-base leading-relaxed">
 						{description}
 					</p>
-					<div className="grid gap-4 md:grid md:grid-cols-2 lg:grid-cols-3 pt-4 border-t border-white/10">
+					<div className="grid gap-6 grid-cols-1 sm:grid-cols-2 pt-4 border-t border-white/10">
 						{contactInfo?.map((info, index) => (
 							<ContactInfo key={index} {...info} />
 						))}
@@ -84,7 +84,7 @@ function ContactInfo({
 			</div>
 			<div className="min-w-0">
 				<p className="font-medium text-sm text-white">{label}</p>
-				<p className="text-gray-400 text-xs truncate">{value}</p>
+				<p className="text-gray-400 text-xs sm:text-sm font-mono whitespace-nowrap">{value}</p>
 			</div>
 		</div>
 	);
