@@ -1,5 +1,5 @@
-import { useState, useEffect } from 'react'
-import { Activity, Shield, Eye } from 'lucide-react'
+import { useState } from 'react'
+import { Activity, Shield, Eye, Search, X, ExternalLink, Info, CheckCircle, Filter } from 'lucide-react'
 import DottedMap from 'dotted-map'
 
 /* ── Dotted world map (threat geography) ── */
@@ -21,247 +21,510 @@ const ThreatMap = () => (
   </svg>
 )
 
-/* ── MITRE ATT&CK Matrix Preview (Extracted from MITRE matrix) ── */
-const MITRE_TACTICS = [
+/* ── Full Authentic MITRE ATT&CK Enterprise Matrix Data ── */
+export const REAL_MITRE_DATA = [
   {
-    name: 'Impact',
-    id: 'TA0040',
+    name: "Reconnaissance",
+    countText: "12 techniques",
     techniques: [
-      { id: 'T1561.002', name: 'Disk Structure Wipe', color: 'purple' },
-      { id: 'T1498.001', name: 'Direct Network Flood', color: 'purple' },
-      { id: 'T1492', name: 'Stored Data Manipulation', color: 'purple' },
-      { id: 'T1491.002', name: 'External Defacement', color: 'teal' },
-      { id: 'T1499.001', name: 'OS Exhaustion Flood', color: 'purple' },
-      { id: 'T1485.001', name: 'Lifecycle-Triggered Deletion', color: 'purple' },
-      { id: 'T1496.003', name: 'SMS Pumping', color: 'purple' },
-    ],
+      "Active Scanning (3)",
+      "Gather Victim Host Information (4)",
+      "Gather Victim Identity Information (3)",
+      "Gather Victim Network Information (6)",
+      "Gather Victim Org Information (4)",
+      "Phishing for Information (4)",
+      "Query Public AI Services",
+      "Search Closed Sources (2)",
+      "Search Open Technical Databases (5)",
+      "Search Open Websites/Domains (3)",
+      "Search Threat Vendor Data",
+      "Search Victim-Owned Websites"
+    ]
   },
   {
-    name: 'Persistence',
-    id: 'TA0003',
+    name: "Resource Development",
+    countText: "9 techniques",
     techniques: [
-      { id: 'T1053.005', name: 'Scheduled Task', color: 'purple' },
-      { id: 'T1205.002', name: 'Socket Filters', color: 'purple' },
-      { id: 'T1156', name: 'Malicious Shell Modification', color: 'purple' },
-      { id: 'T1067', name: 'Bootkit', color: 'purple' },
-      { id: 'T1037', name: 'Boot or Logon Init Scripts', color: 'gold' },
-      { id: 'T1161', name: 'LC_LOAD_DYLIB Addition', color: 'purple' },
-      { id: 'T1150', name: 'Plist Modification', color: 'purple' },
-    ],
+      "Acquire Access",
+      "Acquire Infrastructure (8)",
+      "Compromise Accounts (3)",
+      "Compromise Infrastructure (8)",
+      "Develop Capabilities (4)",
+      "Establish Accounts (3)",
+      "Generate Content (2)",
+      "Obtain Capabilities (7)",
+      "Stage Capabilities (6)"
+    ]
   },
   {
-    name: 'Privilege Escalation',
-    id: 'TA0004',
+    name: "Initial Access",
+    countText: "11 techniques",
     techniques: [
-      { id: 'T1055.011', name: 'Extra Window Memory Injection', color: 'teal' },
-      { id: 'T1053.005', name: 'Scheduled Task', color: 'purple' },
-      { id: 'T1037', name: 'Boot or Logon Init Scripts', color: 'gold' },
-      { id: 'T1150', name: 'Plist Modification', color: 'purple' },
-      { id: 'T1574.007', name: 'Path Interception by PATH Var', color: 'teal' },
-      { id: 'T1044', name: 'File System Permissions Weakness', color: 'purple' },
-      { id: 'T1546.013', name: 'PowerShell Profile', color: 'teal' },
-    ],
+      "Content Injection",
+      "Drive-by Compromise",
+      "Exploit Public-Facing Application",
+      "External Remote Services",
+      "Hardware Additions",
+      "Phishing (4)",
+      "Replication Through Removable Media",
+      "Supply Chain Compromise (3)",
+      "Trusted Relationship",
+      "Valid Accounts (4)",
+      "Wi-Fi Networks"
+    ]
   },
   {
-    name: 'Lateral Movement',
-    id: 'TA0008',
+    name: "Execution",
+    countText: "20 techniques",
     techniques: [
-      { id: 'T1021.005', name: 'VNC', color: 'purple' },
-      { id: 'T1080', name: 'Taint Shared Content', color: 'purple' },
-      { id: 'T1527', name: 'Application Access Token', color: 'teal' },
-      { id: 'T1021.004', name: 'SSH', color: 'purple' },
-      { id: 'T1017', name: 'Application Deployment Software', color: 'purple' },
-      { id: 'T1091', name: 'Replication Via Removable Media', color: 'purple' },
-      { id: 'T1021.008', name: 'Direct Cloud VM Connections', color: 'teal' },
-    ],
+      "BITS Jobs",
+      "Cloud Administration Command",
+      "Command and Scripting Interpreter (13)",
+      "Container Administration Command",
+      "Deploy Container",
+      "ESXi Administration Command",
+      "Exploitation for Client Execution",
+      "Hijack Execution Flow (12)",
+      "Input Injection",
+      "Inter-Process Communication (3)",
+      "Native API",
+      "Poisoned Pipeline Execution",
+      "Scheduled Task/Job (5)",
+      "Serverless Execution",
+      "Shared Modules",
+      "Software Deployment Tools",
+      "System Services (3)",
+      "Trusted Developer Utilities Proxy Execution (3)",
+      "User Execution (5)",
+      "Windows Management Instrumentation"
+    ]
   },
   {
-    name: 'Defense Evasion',
-    id: 'TA0005',
+    name: "Persistence",
+    countText: "22 techniques",
     techniques: [
-      { id: 'T1055.011', name: 'Extra Window Memory Injection', color: 'teal' },
-      { id: 'T1205.002', name: 'Socket Filters', color: 'purple' },
-      { id: 'T1066', name: 'Indicator Removal from Tools', color: 'purple' },
-      { id: 'T1027.011', name: 'Fileless Storage', color: 'purple' },
-      { id: 'T1218.011', name: 'Rundll32', color: 'purple' },
-      { id: 'T1143', name: 'Hidden Window', color: 'purple' },
-      { id: 'T1027.009', name: 'Embedded Payloads', color: 'purple' },
-    ],
+      "Account Manipulation (7)",
+      "BITS Jobs",
+      "Boot or Logon Autostart Execution (14)",
+      "Boot or Logon Initialization Scripts (5)",
+      "Cloud Application Integration",
+      "Compromise Host Software Binary",
+      "Create Account (3)",
+      "Create or Modify System Process (5)",
+      "Event Triggered Execution (18)",
+      "Exclusive Control",
+      "External Remote Services",
+      "Modify Authentication Process (9)",
+      "Modify Registry",
+      "Office Application Startup (6)",
+      "Power Settings",
+      "Pre-OS Boot (5)",
+      "Scheduled Task/Job (5)",
+      "Server Software Component (6)",
+      "Software Extensions (2)",
+      "Traffic Signaling (2)",
+      "Valid Accounts (4)"
+    ]
   },
   {
-    name: 'Exfiltration',
-    id: 'TA0010',
+    name: "Privilege Escalation",
+    countText: "13 techniques",
     techniques: [
-      { id: 'T1567', name: 'Exfiltration Over Web Service', color: 'purple' },
-      { id: 'T1567.004', name: 'Exfiltration Over Webhook', color: 'purple' },
-      { id: 'T1029', name: 'Scheduled Transfer', color: 'purple' },
-      { id: 'T1011', name: 'Exfiltration Over Network Medium', color: 'purple' },
-      { id: 'T1011.001', name: 'Exfiltration Over Bluetooth', color: 'teal' },
-      { id: 'T1020', name: 'Automated Exfiltration', color: 'purple' },
-      { id: 'T1048.003', name: 'Exfiltration Over Encrypted Non-C2', color: 'purple' },
-    ],
+      "Abuse Elevation Control Mechanism (6)",
+      "Access Token Manipulation (5)",
+      "Account Manipulation (7)",
+      "Boot or Logon Autostart Execution (14)",
+      "Boot or Logon Initialization Scripts (5)",
+      "Create or Modify System Process (5)",
+      "Domain or Tenant Policy Modification (2)",
+      "Escape to Host",
+      "Event Triggered Execution (18)",
+      "Exploitation for Privilege Escalation",
+      "Process Injection (12)",
+      "Scheduled Task/Job (5)",
+      "Valid Accounts (4)"
+    ]
   },
   {
-    name: 'Discovery',
-    id: 'TA0007',
+    name: "Stealth",
+    countText: "30 techniques",
     techniques: [
-      { id: 'T1033', name: 'System Owner/User Discovery', color: 'purple' },
-      { id: 'T1613', name: 'Container & Resource Discovery', color: 'teal' },
-      { id: 'T1016.001', name: 'Internet Connection Discovery', color: 'purple' },
-      { id: 'T1069', name: 'Permission Groups Discovery', color: 'purple' },
-      { id: 'T1069.003', name: 'Cloud Groups', color: 'teal' },
-      { id: 'T1615', name: 'Group Policy Discovery', color: 'purple' },
-      { id: 'T1632', name: 'Device Driver Discovery', color: 'purple' },
-    ],
+      "Access Token Manipulation (5)",
+      "BITS Jobs",
+      "Build Image on Host",
+      "Debugger Evasion",
+      "Delay Execution",
+      "Deobfuscate/Decode Files or Information",
+      "Direct Volume Access",
+      "Execution Guardrails (2)",
+      "Exploitation for Stealth",
+      "Hide Artifacts (14)",
+      "Hijack Execution Flow (12)",
+      "Indicator Removal (8)",
+      "Indirect Command Execution",
+      "Masquerading (12)",
+      "Obfuscated Files or Information (18)",
+      "Pre-OS Boot (5)",
+      "Process Injection (12)",
+      "Reflective Code Loading",
+      "Rootkit",
+      "Selective Exclusion",
+      "Social Engineering (2)",
+      "System Binary Proxy Execution (14)",
+      "System Script Proxy Execution (2)",
+      "Template Injection",
+      "Traffic Signaling (2)",
+      "Trusted Developer Utilities Proxy Execution (3)",
+      "Unused/Unsupported Cloud Regions",
+      "Valid Accounts (4)",
+      "Virtualization/Sandbox Evasion (3)",
+      "XSL Script Processing"
+    ]
   },
   {
-    name: 'Collection',
-    id: 'TA0009',
+    name: "Defense Impairment",
+    countText: "18 techniques",
     techniques: [
-      { id: 'T1560.001', name: 'Archive via Utility', color: 'purple' },
-      { id: 'T1113', name: 'Screen Capture', color: 'purple' },
-      { id: 'T1557', name: 'Adversary-in-the-Middle', color: 'purple' },
-      { id: 'T1056.001', name: 'Keylogging', color: 'purple' },
-      { id: 'T1602', name: 'Data from Config Repository', color: 'teal' },
-      { id: 'T1213.002', name: 'SharePoint', color: 'purple' },
-      { id: 'T1123', name: 'Audio Capture', color: 'purple' },
-    ],
+      "Disable or Modify System Firewall (3)",
+      "Disable or Modify Tools (6)",
+      "Domain or Tenant Policy Modification (2)",
+      "Downgrade Attack",
+      "Exploitation for Defense Impairment",
+      "File and Directory Permissions Modification (2)",
+      "Modify Authentication Process (9)",
+      "Modify Cloud Compute Infrastructure (5)",
+      "Modify Cloud Resource Hierarchy",
+      "Modify Registry",
+      "Modify System Image (2)",
+      "Network Boundary Bridging (1)",
+      "Plist File Modification",
+      "Prevent Command History Logging",
+      "Rogue Domain Controller",
+      "Safe Mode Boot",
+      "Subvert Trust Controls (6)",
+      "Weaken Encryption (2)"
+    ]
   },
   {
-    name: 'Resource Development',
-    id: 'TA0042',
+    name: "Credential Access",
+    countText: "17 techniques",
     techniques: [
-      { id: 'T1383', name: 'Acquire Infrastructure', color: 'purple' },
-      { id: 'T1583.007', name: 'Serverless', color: 'purple' },
-      { id: 'T1588.007', name: 'Artificial Intelligence', color: 'teal' },
-      { id: 'T1584.008', name: 'Network Devices', color: 'purple' },
-      { id: 'T1583.008', name: 'Malvertising', color: 'purple' },
-      { id: 'T1588.004', name: 'Digital Certificates', color: 'purple' },
-      { id: 'T1583.002', name: 'DNS Server', color: 'teal' },
-    ],
+      "Adversary-in-the-Middle (4)",
+      "Brute Force (4)",
+      "Credentials from Password Stores (6)",
+      "Exploitation for Credential Access",
+      "Forced Authentication",
+      "Forge Web Credentials (2)",
+      "Input Capture (4)",
+      "Modify Authentication Process (9)",
+      "Multi-Factor Authentication Interception",
+      "Multi-Factor Authentication Request Generation",
+      "Network Sniffing",
+      "OS Credential Dumping (8)",
+      "Steal Application Access Token",
+      "Steal or Forge Authentication Certificates",
+      "Steal or Forge Kerberos Tickets (5)",
+      "Steal Web Session Cookie",
+      "Unsecured Credentials (8)"
+    ]
   },
+  {
+    name: "Discovery",
+    countText: "34 techniques",
+    techniques: [
+      "Account Discovery (4)",
+      "Application Window Discovery",
+      "Browser Information Discovery",
+      "Cloud Infrastructure Discovery",
+      "Cloud Service Dashboard",
+      "Cloud Service Discovery",
+      "Cloud Storage Object Discovery",
+      "Container and Resource Discovery",
+      "Debugger Evasion",
+      "Device Driver Discovery",
+      "Domain Trust Discovery",
+      "File and Directory Discovery",
+      "Group Policy Discovery",
+      "Local Storage Discovery",
+      "Log Enumeration",
+      "Network Service Discovery",
+      "Network Share Discovery",
+      "Network Sniffing",
+      "Password Policy Discovery",
+      "Peripheral Device Discovery",
+      "Permission Groups Discovery (3)",
+      "Process Discovery",
+      "Query Registry",
+      "Remote System Discovery",
+      "Software Discovery (2)",
+      "System Information Discovery",
+      "System Location Discovery (1)",
+      "System Network Configuration Discovery (2)",
+      "System Network Connections Discovery",
+      "System Owner/User Discovery",
+      "System Service Discovery",
+      "System Time Discovery",
+      "Virtual Machine Discovery",
+      "Virtualization/Sandbox Evasion (3)"
+    ]
+  },
+  {
+    name: "Lateral Movement",
+    countText: "9 techniques",
+    techniques: [
+      "Exploitation of Remote Services",
+      "Internal Spearphishing",
+      "Lateral Tool Transfer",
+      "Remote Service Session Hijacking (2)",
+      "Remote Services (8)",
+      "Replication Through Removable Media",
+      "Software Deployment Tools",
+      "Taint Shared Content",
+      "Use Alternate Authentication Material (4)"
+    ]
+  },
+  {
+    name: "Collection",
+    countText: "17 techniques",
+    techniques: [
+      "Archive via Utility (1)",
+      "Audio Capture",
+      "Automated Collection",
+      "Data from Information Repositories (3)",
+      "Data from Local System",
+      "Data from Network Shared Drive",
+      "Data Staging (2)",
+      "Email Collection (2)",
+      "Input Capture (4)",
+      "Keylogging",
+      "Man-in-the-Middle",
+      "Screen Capture",
+      "SharePoint",
+      "System Information Discovery",
+      "Threat Actor Intelligence",
+      "Video Capture",
+      "Web Session Data"
+    ]
+  },
+  {
+    name: "Command and Control",
+    countText: "18 techniques",
+    techniques: [
+      "Application Layer Protocol (4)",
+      "Communication Through Removable Media",
+      "Data Encoding (2)",
+      "Data Obfuscation (3)",
+      "Dynamic Resolution (3)",
+      "Encrypted Channel (2)",
+      "Fallback Channels",
+      "Ingress Tool Transfer",
+      "Multi-Stage C2",
+      "Non-Application Layer Protocol",
+      "Non-Standard Port",
+      "Protocol Tunneling",
+      "Proxy (4)",
+      "Remote Access Software",
+      "Traffic Signaling (2)",
+      "Uncommonly Used Port",
+      "Web Service (3)",
+      "Zero-Day C2 Channel"
+    ]
+  },
+  {
+    name: "Exfiltration",
+    countText: "9 techniques",
+    techniques: [
+      "Automated Exfiltration",
+      "Exfiltration Over Alternative Protocol (3)",
+      "Exfiltration Over Bluetooth",
+      "Exfiltration Over C2 Channel",
+      "Exfiltration Over Encrypted Non-C2",
+      "Exfiltration Over Network Medium",
+      "Exfiltration Over Other Network Medium",
+      "Exfiltration Over Web Service (4)",
+      "Scheduled Transfer"
+    ]
+  },
+  {
+    name: "Impact",
+    countText: "15 techniques",
+    techniques: [
+      "Account Access Removal",
+      "Data Destruction",
+      "Data Encrypted for Impact",
+      "Data Manipulation (3)",
+      "Defacement (2)",
+      "Disk Structure Wipe (2)",
+      "Endpoint Denial of Service (2)",
+      "Financial Theft",
+      "Firmware Corruption",
+      "Inhibit System Recovery",
+      "Network Denial of Service (2)",
+      "Operational Technology Impairment",
+      "Resource Hijacking",
+      "Service Stop",
+      "System Shutdown/Reboot"
+    ]
+  }
 ]
 
-const CHUNK_SIZE = 3
-const TOTAL_PAGES = Math.ceil(MITRE_TACTICS.length / CHUNK_SIZE)
+export const MitreMatrixPreview = () => {
+  const [selectedTech, setSelectedTech] = useState<{ tactic: string; title: string; subCount?: string; raw: string } | null>(null)
 
-const MitreMatrixPreview = () => {
-  const [activePage, setActivePage] = useState(0)
-
-  useEffect(() => {
-    const timer = setInterval(() => {
-      setActivePage((prev) => (prev + 1) % TOTAL_PAGES)
-    }, 4000)
-    return () => clearInterval(timer)
-  }, [])
-
-  const visibleTactics = MITRE_TACTICS.slice(
-    activePage * CHUNK_SIZE,
-    (activePage + 1) * CHUNK_SIZE
-  )
+  // Helper to split "Active Scanning (3)" into title and subtechnique count
+  const parseTech = (str: string) => {
+    const match = str.match(/^(.*?)(?:\s*\((\d+)\))?$/)
+    if (match) {
+      return {
+        title: match[1].trim(),
+        subCount: match[2],
+      }
+    }
+    return { title: str, subCount: undefined }
+  }
 
   return (
-    <div className="relative w-full overflow-hidden pt-4 pb-2 px-4 sm:px-8 bg-[#06020c]">
-      <style>{`
-        @keyframes mitreProgress {
-          from { width: 0%; }
-          to { width: 100%; }
-        }
-      `}</style>
-
-      {/* Matrix Header / Controls Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-2 mb-3 px-2 text-xs">
-        <div className="flex items-center gap-2">
-          <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#8b3dff] bg-[#8b3dff]/15 px-2 py-0.5 rounded border border-[#8b3dff]/30">
-            ATT&CK® v14.1
+    <div className="relative w-full pt-4 pb-4 px-3 sm:px-6 bg-[#05020a]">
+      {/* Matrix Controls Header Bar */}
+      <div className="flex items-center justify-between gap-3 mb-4 p-3 rounded-xl border border-white/10 bg-[#0a0418]/90 backdrop-blur-md">
+        <div className="flex items-center gap-3">
+          <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#8b3dff] bg-[#8b3dff]/15 px-2.5 py-1 rounded-md border border-[#8b3dff]/30 flex items-center gap-1.5 shrink-0">
+            <Shield className="w-3 h-3 text-[#8b3dff]" />
+            ATT&CK® Enterprise Matrix v14.1
           </span>
-          <span className="text-gray-400 font-medium hidden sm:inline">Enterprise Matrix TTP Mapping</span>
+          <span className="text-gray-400 text-xs font-mono hidden sm:inline">
+            15 Tactics • 254 Techniques
+          </span>
         </div>
 
-        {/* Page Switcher Dots */}
-        <div className="flex items-center gap-2">
-          {Array.from({ length: TOTAL_PAGES }).map((_, idx) => (
-            <button
-              key={idx}
-              onClick={() => setActivePage(idx)}
-              className={`h-1.5 rounded-full transition-all duration-300 ${
-                activePage === idx ? 'w-6 bg-[#8b3dff]' : 'w-2 bg-white/20 hover:bg-white/40'
-              }`}
-              aria-label={`Go to tactic page ${idx + 1}`}
-            />
-          ))}
-        </div>
+        <span className="text-[10px] text-gray-500 font-mono shrink-0 hidden sm:inline">
+          ← Drag horizontally to view all 15 columns →
+        </span>
+      </div>
 
-        <div className="flex items-center gap-3 text-[11px] text-gray-500 font-mono">
-          <span className="flex items-center gap-1.5">
-            <span className="size-2 rounded-full bg-[#8b3dff]" />
-            Monitored
-          </span>
-          <span className="flex items-center gap-1.5">
-            <span className="size-2 rounded-full bg-cyan-400" />
-            Active
-          </span>
-          <span className="flex items-center gap-1.5">
-            <span className="size-2 rounded-full bg-amber-400" />
-            Triggered
-          </span>
+      {/* Horizontal Scrollable Tactic Columns Matrix Container */}
+      <div className="w-full overflow-x-auto rounded-xl border border-white/10 bg-[#070311] p-3 shadow-2xl custom-scrollbar">
+        <div className="inline-flex gap-2.5 min-w-max">
+          {REAL_MITRE_DATA.map((tactic, tIdx) => {
+            return (
+              <div
+                key={tIdx}
+                className="w-[180px] shrink-0 flex flex-col border border-white/10 rounded-xl bg-[#090415] overflow-hidden shadow-lg"
+              >
+                {/* Column Header */}
+                <div className="bg-gradient-to-b from-[#180933] to-[#0c051a] p-2.5 border-b border-white/10 text-center sticky top-0 z-10">
+                  <h4 className="text-xs font-semibold text-white tracking-tight leading-tight">
+                    {tactic.name}
+                  </h4>
+                  <span className="text-[10px] text-[#8b3dff] font-mono font-medium block mt-0.5">
+                    {tactic.countText}
+                  </span>
+                </div>
+
+                {/* Vertical Technique Stack */}
+                <div className="p-1.5 space-y-1.5 max-h-[500px] overflow-y-auto custom-scrollbar">
+                  {tactic.techniques.map((techStr, techIdx) => {
+                    const { title, subCount } = parseTech(techStr)
+
+                    return (
+                      <button
+                        key={techIdx}
+                        onClick={() =>
+                          setSelectedTech({
+                            tactic: tactic.name,
+                            title,
+                            subCount,
+                            raw: techStr,
+                          })
+                        }
+                        className="w-full text-left p-2 rounded-lg text-[11px] leading-tight transition-all duration-200 relative group flex items-start justify-between border bg-[#0f0720]/90 border-white/10 text-gray-300 hover:bg-[#1b0c3a] hover:border-[#8b3dff]/50 hover:text-white"
+                      >
+                        <span className="truncate pr-1 font-medium leading-snug">
+                          {title}
+                        </span>
+
+                        {/* Subtechnique side indicator and count badge */}
+                        {subCount !== undefined && (
+                          <div className="flex items-center gap-1 shrink-0 mt-0.5">
+                            <span className="text-[9.5px] font-mono font-semibold text-[#c084fc] bg-[#8b3dff]/20 px-1 py-0.2 rounded border border-[#8b3dff]/30">
+                              ({subCount})
+                            </span>
+                            {/* Vertical side indicator matching MITRE ATT&CK Matrix screenshot */}
+                            <span className="w-1 h-3.5 rounded-full bg-brand-accent/60 group-hover:bg-brand-accent transition-colors" />
+                          </div>
+                        )}
+                      </button>
+                    )
+                  })}
+                </div>
+              </div>
+            )
+          })}
         </div>
       </div>
 
-      {/* Tactics Columns Container */}
-      <div key={activePage} className="grid grid-cols-1 sm:grid-cols-3 gap-3 transition-opacity duration-500">
-        {visibleTactics.map((tactic) => (
-          <div key={tactic.id} className="flex flex-col gap-1.5">
-            {/* Column Header */}
-            <div className="bg-white/5 border border-white/10 rounded-md p-1.5 text-center">
-              <p className="font-mono text-[9px] text-[#8b3dff] font-semibold tracking-wider">
-                {tactic.id}
-              </p>
-              <p className="text-[11px] font-medium text-gray-200 truncate leading-tight">
-                {tactic.name}
+      {/* Technique Interactive Modal Drawer */}
+      {selectedTech && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md animate-fadeIn">
+          <div className="relative w-full max-w-lg rounded-2xl border border-brand-accent/40 bg-[#0c0418] p-6 shadow-[0_0_50px_rgba(139,61,255,0.3)]">
+            <button
+              onClick={() => setSelectedTech(null)}
+              className="absolute top-4 right-4 text-gray-400 hover:text-white p-1 rounded-full bg-white/5 hover:bg-white/10"
+            >
+              <X className="w-4 h-4" />
+            </button>
+
+            <div className="flex items-center gap-2 mb-3">
+              <span className="font-mono text-[10px] font-bold text-[#8b3dff] bg-[#8b3dff]/15 px-2 py-0.5 rounded border border-[#8b3dff]/30 uppercase">
+                {selectedTech.tactic} Tactic
+              </span>
+              {selectedTech.subCount && (
+                <span className="font-mono text-[10px] font-bold text-cyan-400 bg-cyan-950/50 px-2 py-0.5 rounded border border-cyan-500/30">
+                  {selectedTech.subCount} Sub-techniques
+                </span>
+              )}
+            </div>
+
+            <h3 className="text-xl font-display font-semibold text-white mb-2">
+              {selectedTech.title}
+            </h3>
+
+            <p className="text-gray-400 text-xs leading-relaxed mb-4">
+              ATLAS continuously monitors adversary TTPs associated with <strong className="text-white">{selectedTech.title}</strong> across enterprise environments, executing automated defensive playbooks to contain malicious behavior.
+            </p>
+
+            <div className="p-3 rounded-xl bg-white/5 border border-white/10 space-y-2 mb-5 text-xs">
+              <div className="flex items-center justify-between text-gray-300 font-medium">
+                <span className="flex items-center gap-1.5">
+                  <CheckCircle className="w-3.5 h-3.5 text-brand-accent" />
+                  Recommended D3FEND Mechanism
+                </span>
+                <span className="text-brand-accent font-mono">D3-TTP</span>
+              </div>
+              <p className="text-gray-400 text-[11px]">
+                Automated perimeter isolation, credential hardening, and process integrity auditing deployed automatically.
               </p>
             </div>
 
-            {/* Technique Cards */}
-            {tactic.techniques.map((tech, idx) => {
-              const isTeal = tech.color === 'teal'
-              const isGold = tech.color === 'gold'
-
-              return (
-                <div
-                  key={`${tactic.id}-${tech.id}-${idx}`}
-                  className={`group relative rounded-md p-1.5 border transition-all text-left ${
-                    isTeal
-                      ? 'bg-cyan-950/40 border-cyan-500/30 text-cyan-200 shadow-[0_0_10px_rgba(6,182,212,0.12)]'
-                      : isGold
-                      ? 'bg-amber-950/40 border-amber-500/30 text-amber-200 shadow-[0_0_10px_rgba(245,158,11,0.12)]'
-                      : 'bg-purple-950/30 border-purple-500/20 text-purple-200/90'
-                  }`}
-                >
-                  <div className="flex items-center justify-between gap-1 mb-0.5">
-                    <span className="font-mono text-[8px] font-semibold tracking-wider opacity-75">
-                      {tech.id}
-                    </span>
-                    {isTeal && <span className="size-1 rounded-full bg-cyan-400" />}
-                    {isGold && <span className="size-1 rounded-full bg-amber-400 animate-pulse" />}
-                  </div>
-                  <p className="text-[9.5px] leading-tight font-normal line-clamp-2">
-                    {tech.name}
-                  </p>
-                </div>
-              )
-            })}
+            <div className="flex items-center justify-end gap-3">
+              <button
+                onClick={() => setSelectedTech(null)}
+                className="px-4 py-2 text-xs font-semibold text-gray-300 hover:text-white"
+              >
+                Close
+              </button>
+              <a
+                href="https://attack.mitre.org"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-pill text-xs flex items-center gap-1.5"
+              >
+                Official MITRE ATT&CK <ExternalLink className="w-3.5 h-3.5" />
+              </a>
+            </div>
           </div>
-        ))}
-      </div>
-
-      {/* Bottom Blur & Gradient Fade Overlay */}
-      <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-[#06020c] via-[#06020c]/90 to-transparent backdrop-blur-[2px] pointer-events-none z-10 flex items-end justify-center pb-3">
-        <div className="pointer-events-auto flex items-center gap-2 rounded-full border border-white/10 bg-[#0c051a]/90 px-4 py-1.5 text-xs text-gray-300 backdrop-blur-md shadow-2xl">
-          <span className="size-2 rounded-full bg-[#8b3dff] animate-pulse" />
-          <span className="font-medium">193 MITRE ATT&CK® Sub-techniques Mapped & Automated</span>
         </div>
-      </div>
+      )}
     </div>
   )
 }

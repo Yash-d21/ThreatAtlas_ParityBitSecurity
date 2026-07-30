@@ -13,12 +13,11 @@ import extendedImg from '../../extended.png';
 
 export function ExtendedVisual() {
   return (
-    <div className="relative rounded-2xl overflow-hidden border border-white/15 bg-[#080312] shadow-[0_20px_50px_rgba(0,0,0,0.8)] group">
-      <div className="absolute inset-0 bg-gradient-to-tr from-brand-accent/10 via-transparent to-transparent opacity-40 pointer-events-none z-10" />
+    <div className="relative w-full h-[320px] sm:h-[360px] md:h-[380px] rounded-2xl overflow-hidden border border-white/15 bg-[#080312] shadow-[0_20px_50px_rgba(0,0,0,0.8)] group flex items-center justify-center">
       <img 
         src={extendedImg} 
         alt="Extended OSINT Crawler Report" 
-        className="w-full h-auto object-cover rounded-2xl transition-transform duration-500 group-hover:scale-[1.02]"
+        className="w-full h-full object-cover object-top rounded-2xl transition-transform duration-500 group-hover:scale-[1.02]"
       />
     </div>
   );
@@ -77,7 +76,7 @@ export default function ExtendedIntelligence({ isTab = false }: ExtendedProps) {
       </div>
 
       {/* Right Side: Mockup Visual */}
-      <div className={isTab ? 'md:col-span-7 hidden md:block' : 'lg:col-span-5 space-y-4'}>
+      <div className={isTab ? 'md:col-span-7 hidden md:flex items-center justify-center w-full' : 'lg:col-span-5 space-y-4 flex items-center justify-center w-full'}>
         <ExtendedVisual />
       </div>
     </div>

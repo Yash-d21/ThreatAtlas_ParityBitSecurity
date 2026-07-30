@@ -14,6 +14,9 @@ import { CinematicFooter } from './components/ui/motion-footer';
 import ContactForm from './components/ContactForm';
 import Dither from './components/Dither';
 import { ATLASFeatures } from './components/ATLASFeatures';
+import EnterpriseReady from './components/EnterpriseReady';
+import { BrandScroller, BrandScrollerReverse } from './components/ui/brand-scoller';
+import heroCrystalImg from './hero-crystal.png';
 
 export default function App() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -51,7 +54,7 @@ export default function App() {
       <main className="relative z-10 bg-brand-dark min-h-screen border-b border-brand-border shadow-2xl rounded-b-3xl">
 
       {/* ── Navigation ───────────────────────────────────────────────── */}
-      <nav className="fixed top-3 md:top-4 inset-x-3 z-50 max-w-5xl mx-auto">
+      <nav className="fixed top-3 md:top-4 inset-x-3 z-50 max-w-6xl mx-auto">
         <div
           className={`w-full transition-all duration-300 ${mobileMenuOpen
             ? 'rounded-[20px] bg-brand-dark border border-brand-border'
@@ -61,28 +64,26 @@ export default function App() {
             padding: '5px 18px',
             background: mobileMenuOpen
               ? '#07030f'
-              : 'rgba(15, 8, 30, 0.45)',
+              : 'rgba(15, 8, 30, 0.55)',
             borderColor: mobileMenuOpen
               ? 'rgba(255, 255, 255, 0.08)'
-              : 'rgba(255, 255, 255, 0.09)',
+              : 'rgba(255, 255, 255, 0.12)',
             backdropFilter: 'blur(20px) saturate(190%)',
             WebkitBackdropFilter: 'blur(20px) saturate(190%)',
             boxShadow: mobileMenuOpen
               ? 'none'
-              : '0 1px 0 0 rgba(255, 255, 255, 0.05) inset, 0 8px 30px -8px rgba(0, 0, 0, 0.75), 0 0 30px rgba(124, 45, 255, 0.05)',
+              : '0 1px 0 0 rgba(255, 255, 255, 0.08) inset, 0 8px 30px -8px rgba(0, 0, 0, 0.8), 0 0 30px rgba(139, 61, 255, 0.08)',
           }}
         >
           {/* Main bar */}
-          {/* Main bar */}
-          <div className="h-[48px] flex items-center justify-between gap-6 px-1 lg:px-2">
+          <div className="h-[48px] flex items-center justify-between gap-4 px-1 lg:px-2">
 
             {/* — Logo — */}
             <button
               onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-              className="flex items-center gap-2.5 shrink-0 text-left"
+              className="flex items-center gap-2.5 shrink-0 text-left cursor-pointer"
               aria-label="ParityBit Security Home"
             >
-              {/* Isometric 3D wireframe cube icon matching the brand layout */}
               <svg className="w-[20px] h-[20px] text-[#8b3dff] animate-pulse" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" style={{ animationDuration: '4s' }}>
                 <path d="M12 2L2 7l10 5 10-5-10-5zM2 7v10l10 5V12L2 7zM22 7v10l-10 5V12l10-5z" />
               </svg>
@@ -103,18 +104,19 @@ export default function App() {
             </button>
 
             {/* — Desktop Links (centered) — */}
-            <div className="hidden lg:flex items-center gap-7">
+            <div className="hidden lg:flex items-center gap-6">
               {[
-                { label: 'Platform', action: () => handleScroll('atlas-command-center') },
-                { label: 'Solutions', action: () => handleScroll('atlas-command-center') },
-                { label: 'Services', action: () => handleScroll('atlas-command-center') },
-                { label: 'Resources', action: () => handleScroll('atlas-command-center') },
-                { label: 'Company', action: () => handleScroll('contact-form') },
+                { label: 'Product', action: () => handleScroll('atlas-command-center') },
+                { label: 'Use cases', action: () => handleScroll('atlas-command-center') },
+                { label: 'Docs', action: () => handleScroll('atlas-command-center') },
+                { label: 'Community', action: () => handleScroll('atlas-command-center') },
+                { label: 'Enterprise', action: () => handleScroll('contact-form') },
+                { label: 'Pricing', action: () => handleScroll('contact-form') },
               ].map(({ label, action }) => (
                 <button
                   key={label}
                   onClick={action}
-                  className="text-[13.5px] font-medium text-white/80 hover:text-white transition-colors flex items-center gap-1.5"
+                  className="text-[13px] font-medium text-white/80 hover:text-white transition-colors flex items-center gap-1 cursor-pointer"
                 >
                   {label}
                   <ChevronDown className="w-3 h-3 opacity-50" />
@@ -122,27 +124,28 @@ export default function App() {
               ))}
             </div>
 
-            {/* — Right actions — */}
-            <div className="hidden lg:flex items-center gap-7 shrink-0">
+            {/* — Right actions (Sign in + Primary CTA) — */}
+            <div className="hidden lg:flex items-center gap-5 shrink-0">
+
               <button
                 onClick={() => { }}
-                className="text-[13.5px] font-medium text-white/90 hover:text-white transition-colors"
+                className="text-[13px] font-medium text-white/90 hover:text-white transition-colors cursor-pointer"
               >
                 Sign in
               </button>
+
               <button
                 onClick={() => handleScroll('contact-form')}
-                className="flex items-center gap-1.5 bg-[#8b3dff] hover:bg-[#9b5cff] text-white rounded-full transition-all font-medium shadow-[0_0_24px_rgba(139,61,255,0.35)] hover:shadow-[0_0_32px_rgba(139,61,255,0.5)]"
-                style={{ padding: '8px 22px', fontSize: 13.5 }}
+                className="flex items-center gap-1.5 bg-[#8b3dff] hover:bg-[#9b5cff] text-white font-semibold rounded-full transition-all text-xs px-4 py-2 shadow-[0_0_20px_rgba(139,61,255,0.4)] hover:shadow-[0_0_30px_rgba(139,61,255,0.6)] cursor-pointer"
               >
-                Request briefing <ChevronRight className="w-3.5 h-3.5" />
+                Request Briefing <ChevronRight className="w-3.5 h-3.5" />
               </button>
             </div>
 
             {/* — Mobile hamburger — */}
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="lg:hidden ml-auto p-1.5 -mr-1.5 text-white/60 hover:text-white transition-colors"
+              className="lg:hidden ml-auto p-1.5 -mr-1.5 text-white/60 hover:text-white transition-colors cursor-pointer"
               aria-label={mobileMenuOpen ? 'Close menu' : 'Open menu'}
             >
               {mobileMenuOpen
@@ -159,11 +162,12 @@ export default function App() {
                 style={{ borderTop: '1px solid rgba(255,255,255,0.06)' }}
               >
                 {[
-                  { label: 'Platform', action: () => { setMobileMenuOpen(false); handleScroll('atlas-command-center'); } },
-                  { label: 'Solutions', action: () => { setMobileMenuOpen(false); handleScroll('atlas-command-center'); } },
-                  { label: 'Services', action: () => { setMobileMenuOpen(false); handleScroll('atlas-command-center'); } },
-                  { label: 'Resources', action: () => { setMobileMenuOpen(false); handleScroll('atlas-command-center'); } },
-                  { label: 'Company', action: () => { setMobileMenuOpen(false); handleScroll('contact-form'); } },
+                  { label: 'Product', action: () => { setMobileMenuOpen(false); handleScroll('atlas-command-center'); } },
+                  { label: 'Use cases', action: () => { setMobileMenuOpen(false); handleScroll('atlas-command-center'); } },
+                  { label: 'Docs', action: () => { setMobileMenuOpen(false); handleScroll('atlas-command-center'); } },
+                  { label: 'Community', action: () => { setMobileMenuOpen(false); handleScroll('atlas-command-center'); } },
+                  { label: 'Enterprise', action: () => { setMobileMenuOpen(false); handleScroll('contact-form'); } },
+                  { label: 'Pricing', action: () => { setMobileMenuOpen(false); handleScroll('contact-form'); } },
                 ].map(({ label, action }) => (
                   <button
                     key={label}
@@ -174,13 +178,12 @@ export default function App() {
                   </button>
                 ))}
 
-                <div className="pt-3 flex items-center justify-end border-t border-white/5 mt-2.5 px-2.5">
+                <div className="pt-3 flex items-center justify-between border-t border-white/5 mt-2.5 px-2.5">
                   <button
                     onClick={() => { setMobileMenuOpen(false); handleScroll('contact-form'); }}
-                    className="btn-pill px-3 py-2"
-                    style={{ fontSize: 11.5 }}
+                    className="btn-pill px-4 py-2 text-xs bg-[#ff4d00]"
                   >
-                    Request briefing <ChevronRight className="w-3 h-3" />
+                    Get Started
                   </button>
                 </div>
               </div>
@@ -189,10 +192,10 @@ export default function App() {
         </div>
       </nav>
 
-      {/* ── Hero ────────────────────────────────────────────────── */}
-      <section ref={heroRef} className="relative flex flex-col overflow-hidden border-b border-brand-border" style={{ minHeight: '100svh', paddingTop: '80px' }}>
+      {/* ── Hero Section (Split Composition matching Reference) ───────────────── */}
+      <section ref={heroRef} className="relative min-h-screen lg:h-screen lg:max-h-screen flex flex-col justify-between pt-16 lg:pt-20 pb-4 overflow-hidden border-b border-brand-border">
 
-        {/* Background Dither Art — pointer-events-none so it never blocks text/buttons */}
+        {/* Background Dither Art */}
         <div className="absolute inset-0 z-0 opacity-40 mix-blend-screen pointer-events-none">
           <Dither
             waveColor={[0.658, 0.333, 0.968]}
@@ -207,107 +210,95 @@ export default function App() {
           />
         </div>
 
-        {/* Single, low-opacity green wash from top — not overpowering */}
+        {/* Ambient Top Glow */}
         <div
-          className="absolute top-0 inset-x-0 h-[500px] pointer-events-none"
+          className="absolute top-0 inset-x-0 h-[450px] pointer-events-none"
           style={{
-            background: 'radial-gradient(ellipse 80% 60% at 50% -5%, rgba(124,45,255,0.07) 0%, transparent 100%)',
+            background: 'radial-gradient(ellipse 80% 60% at 50% -5%, rgba(139,61,255,0.14) 0%, transparent 100%)',
           }}
         />
 
-        {/* Main hero content — grows to fill space and centers itself */}
-        <div className="relative z-10 max-w-5xl mx-auto w-full px-6 text-left flex-1 flex flex-col justify-center" style={{ paddingTop: '5vh', paddingBottom: '140px' }}>
+        {/* Split Grid Container */}
+        <div className="relative z-10 max-w-7xl mx-auto w-full px-6 lg:px-10 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center flex-1 py-2 h-full">
 
-          {/* Eyebrow in Winnipeg, Canada Style */}
-          <p className="text-[12.5px] md:text-[13px] font-semibold text-[#8674a8] tracking-[0.15em] uppercase mb-7 flex items-center justify-start gap-2.5 select-none">
-            <span className="w-2 h-2 rounded-full bg-[#8b3dff] animate-pulse" />
-            Winnipeg, Canada <span className="text-white/20">·</span> Next-Gen Cybersecurity
-          </p>
+          {/* Left Column: Headline, CTAs, Subcopy, Bottom-Left Logos */}
+          <div className="lg:col-span-7 flex flex-col justify-between h-full space-y-4 lg:space-y-6 pt-2 pb-2">
 
-          {/* Headline in Playfair Display serif styling matching screenshot */}
-          <h1
-            className="text-white font-display font-medium tracking-tight mb-6"
-            style={{
-              fontSize: 'clamp(2.5rem, 6.5vw, 4.75rem)',
-              lineHeight: 1.06,
-              letterSpacing: '-0.02em',
-            }}
-          >
-            Know your adversary.<br />
-            Defend with <span className="italic font-normal">absolute</span> <span className="underline-glowing-purple">confidence.</span>
-          </h1>
+            <div className="space-y-4 md:space-y-5">
+              {/* Headline with original ThreatAtlas content */}
+              <h1 className="text-3xl sm:text-4xl lg:text-5xl xl:text-6xl font-display font-medium text-white tracking-tight leading-[1.06]">
+                Know your adversary.<br />
+                <span className="block font-normal text-white">
+                  Defend with <span className="italic">absolute</span> confidence.
+                </span>
+              </h1>
 
-          {/* Sub-copy matching Winnipeg screenshot layout */}
-          <p className="text-[16px] md:text-[18px] text-gray-400 leading-relaxed max-w-3xl mb-10" style={{ letterSpacing: '-0.01em' }}>
-            ATLAS unifies threat intelligence, dark web monitoring, IOC analysis, and MITRE ATT&CK mapping to proactively detect and mitigate cyber threats.
-          </p>
+              {/* CTA Buttons Row placed directly under headline */}
+              <div className="flex flex-wrap items-center gap-3 pt-1">
+                <button
+                  onClick={() => handleScroll('contact-form')}
+                  className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#8b3dff] via-[#9b5cff] to-[#7c2dff] hover:opacity-90 text-white font-semibold text-xs sm:text-sm shadow-[0_0_25px_rgba(139,61,255,0.45)] hover:shadow-[0_0_35px_rgba(139,61,255,0.6)] transition-all duration-300 transform hover:-translate-y-0.5 cursor-pointer flex items-center gap-2"
+                >
+                  Request Briefing <ArrowRight className="w-3.5 h-3.5" />
+                </button>
+                <button
+                  onClick={() => handleScroll('atlas-command-center')}
+                  className="px-5 py-2.5 rounded-xl bg-[#1e192c]/80 hover:bg-[#28223b] border border-white/10 text-white font-medium text-xs sm:text-sm backdrop-blur-md transition-all duration-300 cursor-pointer flex items-center gap-2"
+                >
+                  See the Platform <ChevronRight className="w-3.5 h-3.5 opacity-70" />
+                </button>
+              </div>
 
-          {/* CTA row */}
-          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-start gap-4">
-            <button
-              onClick={() => handleScroll('contact-form')}
-              className="flex items-center gap-2 bg-[#8b3dff] hover:bg-[#9b5cff] text-white rounded-full transition-all font-medium shadow-[0_0_24px_rgba(139,61,255,0.35)] hover:shadow-[0_0_32px_rgba(139,61,255,0.5)]"
-              style={{ padding: '12px 28px', fontSize: 15 }}
-            >
-              Request Briefing <ArrowRight className="w-4 h-4" />
-            </button>
-            <button
-              onClick={() => handleScroll('atlas-command-center')}
-              className="flex items-center gap-2 bg-white/5 hover:bg-white/10 border border-white/10 text-white rounded-full transition-all font-medium backdrop-blur-sm"
-              style={{ padding: '12px 28px', fontSize: 15 }}
-            >
-              See the Platform <ChevronRight className="w-4 h-4 opacity-70" />
-            </button>
+              {/* Paragraph sub-copy positioned below CTAs */}
+              <p className="text-gray-400 text-xs sm:text-sm md:text-base leading-relaxed max-w-xl font-normal">
+                ATLAS unifies threat intelligence, dark web surveillance, IOC triage, and MITRE ATT&CK mapping to proactively detect, analyze, and mitigate cyber threats across enterprise environments.
+              </p>
+            </div>
+
+            {/* Bottom-Left Positioning Section for Enterprise Integrations */}
+            <div className="pt-3 md:pt-4 border-t border-white/10 flex flex-col sm:flex-row sm:items-center gap-4 lg:gap-6 mt-auto">
+              <p className="text-[11px] sm:text-xs text-gray-400 max-w-[210px] leading-relaxed font-normal shrink-0">
+                Native telemetry & SIEM integrations for enterprise SOC operations including
+              </p>
+
+              {/* Micro-preview pill badges for top integrations */}
+              <div className="flex flex-wrap items-center gap-2 text-white/90">
+                {['Splunk', 'Microsoft Sentinel', 'CrowdStrike', 'Palo Alto', 'Okta'].map((item) => (
+                  <span key={item} className="px-2.5 py-1 rounded-md bg-white/5 border border-white/10 text-[11px] font-semibold text-white/80">
+                    {item}
+                  </span>
+                ))}
+                <span className="text-[11px] font-mono font-semibold text-[#8b3dff] ml-1">+25 more</span>
+              </div>
+            </div>
+
           </div>
 
-        </div>{/* end main hero content */}
+          {/* Right Column: Heroic Crystal Core Graphic (Maximizes inside Viewport Height) */}
+          <div className="lg:col-span-5 relative flex items-center justify-center lg:justify-end h-full min-h-[360px] lg:min-h-0">
+            {/* Background ambient lighting glows */}
+            <div className="absolute top-1/2 left-1/2 lg:left-2/3 -translate-x-1/2 -translate-y-1/2 w-[420px] h-[580px] bg-gradient-to-b from-[#8b3dff]/35 via-[#06b6d4]/20 to-transparent rounded-full blur-[120px] pointer-events-none" />
 
-        {/* Tool Consolidation Strip — absolutely pinned to bottom of hero section */}
-        <div className="absolute bottom-0 left-0 right-0 z-10 max-w-5xl mx-auto px-6 pb-10">
-          <div
-            className="pt-8 text-left"
-            style={{ borderTop: '1px solid rgba(255,255,255,0.06)' }}
-          >
-            <div className="flex items-center justify-start gap-1.5 mb-5 text-[12px] font-semibold text-[#8b3dff] tracking-[0.2em] uppercase select-none">
-              <span className="relative overflow-hidden h-[18px] inline-block min-w-[145px] text-left">
-                <span
-                  className="absolute left-0 right-0 flex flex-col transition-transform duration-[600ms] ease-[cubic-bezier(0.16,1,0.3,1)]"
-                  style={{
-                    transform: `translateY(-${synonymIndex * 18}px)`
-                  }}
-                >
-                  {synonyms.map((word) => (
-                    <span key={word} className="h-[18px] leading-[18px] block text-[#8b3dff]">
-                      {word}
-                    </span>
-                  ))}
-                </span>
-              </span>
-              <span className="text-gray-400">10+ Legacy Security Tools</span>
-            </div>
-            <div className="flex flex-wrap items-center justify-start gap-x-6 gap-y-3 max-w-3xl">
-              {[
-                'IOC Reputation Feeds',
-                'MITRE ATT&CK Mappers',
-                'Dark Web Monitors',
-                'Threat Intel Dossiers'
-              ].map((tool) => (
-                <span
-                  key={tool}
-                  className="text-[13px] text-gray-400 hover:text-white font-semibold transition-colors select-none flex items-center gap-2.5"
-                >
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#8b3dff] animate-pulse" />
-                  {tool}
-                </span>
-              ))}
+            {/* Attached Crystal Image fitted dynamically inside Viewport */}
+            <div className="relative z-10 w-full max-w-[500px] lg:max-w-[580px] h-full flex items-center justify-center lg:justify-end group py-1">
+              <img
+                src={heroCrystalImg}
+                alt="ATLAS Quantum Intelligence Core"
+                className="w-full h-auto object-contain max-h-[calc(100vh-140px)] filter drop-shadow-[0_0_50px_rgba(139,61,255,0.65)] transition-all duration-700 group-hover:scale-[1.03]"
+              />
             </div>
           </div>
+
         </div>
-
       </section>
 
+      {/* ── Brand Scroller (Integrations Marquee & Reverse Marquee) ── */}
+      <div className="bg-[#05020c] py-6 border-y border-white/10 flex flex-col gap-4">
+        <BrandScroller />
+        <BrandScrollerReverse />
+      </div>
 
-      {/* ── Operational Intelligence Header (Scrolls naturally above sticky board) ── */}
+      {/* ── Operational Intelligence Header ── */}
       <div className="bg-[#07030f] pt-20 pb-8 text-center relative z-10 border-t border-brand-border/40">
         <div className="max-w-7xl mx-auto px-6">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-brand-accent/30 bg-brand-accent/10 mb-4">
@@ -315,7 +306,7 @@ export default function App() {
             <span className="text-[11px] font-mono font-semibold text-brand-accent tracking-[0.2em] uppercase">Operational Intelligence</span>
           </div>
           <h2 className="text-4xl md:text-5xl lg:text-6xl font-display font-semibold text-white tracking-tight leading-[1.08] mb-4">
-            One platform. <span className="text-transparent bg-clip-text" style={{ backgroundImage: 'linear-gradient(135deg, #c084fc 0%, #8b3dff 50%, #6d28d9 100%)' }}>Every threat answered.</span>
+            One platform. <span className="text-[#8b3dff]">Every threat answered.</span>
           </h2>
           <p className="text-gray-400 text-sm md:text-base leading-relaxed max-w-xl mx-auto">
             ATLAS replaces 10+ fragmented security tools. Triage IOCs, surveil the dark web, map adversarial TTPs, and run deep OSINT crawls.
@@ -324,22 +315,17 @@ export default function App() {
       </div>
 
       {/* ── Operational Intelligence Auto-Rotating Section (Pills + Feature Panel) ── */}
-      <section id="atlas-command-center" className="relative bg-[#07030f] pb-20 pt-4 border-b border-brand-border" style={{ backgroundImage: 'radial-gradient(ellipse 80% 60% at 50% 0%, rgba(139,61,255,0.12) 0%, transparent 70%)' }}>
+      <section id="atlas-command-center" className="relative bg-[#07030f] pb-20 pt-4 border-b border-brand-border">
         <style>{`
           @keyframes opIntelProgress {
             from { width: 0%; }
             to { width: 100%; }
           }
         `}</style>
-        {/* Background grid */}
-        <div className="absolute inset-0 opacity-[0.03] pointer-events-none" style={{ backgroundImage: 'linear-gradient(rgba(139,61,255,0.5) 1px, transparent 1px), linear-gradient(90deg, rgba(139,61,255,0.5) 1px, transparent 1px)', backgroundSize: '60px 60px' }} />
-        {/* Top glow beam */}
-        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[2px] bg-gradient-to-r from-transparent via-brand-accent to-transparent opacity-60" />
-        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[400px] h-[120px] bg-brand-accent/10 blur-3xl rounded-full pointer-events-none" />
 
         {/* Pill Bar */}
         <div className="mb-8 w-full flex justify-center z-20 px-6">
-          <div className="inline-flex flex-wrap justify-center items-center gap-1.5 p-1.5 rounded-full border border-white/10 bg-[#090414]/90 backdrop-blur-2xl shadow-[0_15px_40px_rgba(0,0,0,0.7)]">
+          <div className="inline-flex flex-wrap justify-center items-center gap-1.5 p-1.5 rounded-full border border-white/10 bg-[#090414] backdrop-blur-2xl shadow-[0_15px_40px_rgba(0,0,0,0.7)]">
             {[
               { id: 'ioc', title: 'IOC Intelligence', num: '01' },
               { id: 'dark', title: 'Dark Web Surveillance', num: '02' },
@@ -350,11 +336,11 @@ export default function App() {
                 key={feature.id}
                 onClick={() => setActiveFeature(idx)}
                 className={`group relative flex items-center gap-2 px-3 md:px-5 py-2 md:py-2.5 rounded-full transition-all duration-300 cursor-pointer ${activeFeature === idx
-                  ? 'bg-gradient-to-r from-brand-accent/30 via-brand-accent/20 to-brand-accent/10 border border-brand-accent/50 text-white shadow-[0_0_25px_rgba(139,61,255,0.3)]'
+                  ? 'bg-[#8b3dff]/20 border border-[#8b3dff]/60 text-white shadow-[0_0_15px_rgba(139,61,255,0.2)]'
                   : 'border border-transparent text-gray-400 hover:text-white hover:bg-white/[0.05]'
                   }`}
               >
-                <span className={`text-[10px] font-mono font-bold tracking-wider px-1.5 py-0.5 rounded-md transition-colors ${activeFeature === idx ? 'bg-brand-accent/30 text-brand-accent' : 'bg-white/5 text-gray-500 group-hover:text-gray-300'
+                <span className={`text-[10px] font-mono font-bold tracking-wider px-1.5 py-0.5 rounded-md transition-colors ${activeFeature === idx ? 'bg-[#8b3dff]/40 text-[#c084fc]' : 'bg-white/5 text-gray-500 group-hover:text-gray-300'
                   }`}>
                   {feature.num}
                 </span>
@@ -369,9 +355,7 @@ export default function App() {
 
         {/* Feature Display Panel */}
         <div className="relative max-w-6xl mx-auto w-full px-6">
-          <div className="relative w-full rounded-2xl md:rounded-3xl border border-white/10 bg-[#0c0418]/95 backdrop-blur-3xl p-6 md:p-8 lg:p-10 shadow-[-20px_20px_60px_rgba(0,0,0,0.8)] overflow-hidden transition-all duration-500">
-            <div className="absolute -top-32 -right-32 w-96 h-96 bg-brand-accent/15 rounded-full blur-[100px] pointer-events-none" />
-            <div className="absolute -bottom-32 -left-32 w-96 h-96 bg-brand-accent/10 rounded-full blur-[100px] pointer-events-none" />
+          <div className="relative w-full rounded-2xl md:rounded-3xl border border-white/10 bg-[#0c0418] p-6 md:p-8 lg:p-10 shadow-[-20px_20px_60px_rgba(0,0,0,0.8)] overflow-hidden transition-all duration-500">
 
             {/* Active Feature Component */}
             <div key={activeFeature} className="transition-all duration-500">
@@ -386,9 +370,8 @@ export default function App() {
 
       <ATLASFeatures />
 
-
-
-
+      {/* ── Enterprise Ready Section ────────────────────────────── */}
+      <EnterpriseReady />
 
       {/* ── Contact Form ────────────────────────────────────────── */}
       <ContactForm />
