@@ -211,11 +211,11 @@ export default function App() {
             loop
             muted
             playsInline
-            className="w-full h-full object-cover opacity-35 filter brightness-90 contrast-110 pointer-events-none scale-105"
+            className="w-full h-full object-cover opacity-75 filter brightness-95 contrast-105 pointer-events-none scale-105"
             src={heroBgVideo}
           />
           {/* Gradients overlay for optimal contrast & readability */}
-          <div className="absolute inset-0 bg-gradient-to-b from-[#07030f]/85 via-[#07030f]/60 to-[#07030f]/95 pointer-events-none" />
+          <div className="absolute inset-0 bg-gradient-to-b from-[#07030f]/60 via-[#07030f]/35 to-[#07030f]/85 pointer-events-none" />
           <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[400px] bg-[#8b3dff]/20 blur-[140px] rounded-full pointer-events-none" />
         </div>
 
