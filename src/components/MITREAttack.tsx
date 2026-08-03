@@ -4,7 +4,6 @@
  */
 
 import { ShieldAlert, Award, ArrowRight, Grid, Layout } from 'lucide-react';
-import { MitreMatrixPreview } from './ATLASFeatures';
 
 interface MITREAttackProps {
   isTab?: boolean;
@@ -98,13 +97,6 @@ export default function MITREAttack({ isTab = false }: MITREAttackProps) {
           </p>
         </div>
         {content}
-
-        <div className="mt-16 border-t border-white/10 pt-12">
-          <h3 className="text-xl font-display font-semibold text-white mb-6 text-center">
-            Interactive Enterprise ATT&CK® TTP Matrix
-          </h3>
-          <MitreMatrixPreview />
-        </div>
       </div>
     </section>
   );

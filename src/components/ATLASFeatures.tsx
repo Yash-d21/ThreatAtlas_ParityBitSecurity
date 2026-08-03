@@ -1,7 +1,9 @@
 import { useState } from 'react'
-import { Activity, Shield, Eye, Search, X, ExternalLink, Info, CheckCircle, Filter } from 'lucide-react'
+import { motion } from 'motion/react'
+import { Activity, Shield, Eye, Search, X, ExternalLink, Info, CheckCircle, Filter, ArrowRight } from 'lucide-react'
 import DottedMap from 'dotted-map'
 import flowVideo from '../flow_video.mp4'
+import matrixShowcase from '../matrix_showcase.png'
 
 /* ── Dotted world map (threat geography) ── */
 const map = new DottedMap({ height: 55, grid: 'diagonal' })
@@ -425,19 +427,19 @@ export const MitreMatrixPreview = () => {
   ]
 
   return (
-    <div className="relative w-full pt-2 pb-2 px-2 sm:px-4 bg-[#05020a] rounded-2xl border border-white/10">
+    <div className="relative w-full pt-3 pb-3 px-3 sm:px-5 bg-white rounded-2xl border border-slate-200 shadow-2xl text-slate-900">
       {/* Matrix Clean Header */}
-      <div className="flex flex-wrap items-center justify-between gap-3 mb-5 p-3.5 rounded-xl border border-white/10 bg-[#0a0418]/90">
+      <div className="flex flex-wrap items-center justify-between gap-3 mb-5 p-4 rounded-xl border border-slate-200 bg-slate-50/90">
         <div className="flex items-center gap-3">
-          <span className="font-mono text-xs font-bold uppercase tracking-wider text-[#8b3dff] bg-[#8b3dff]/15 px-3 py-1 rounded-md border border-[#8b3dff]/30 flex items-center gap-2">
-            <Shield className="w-3.5 h-3.5 text-[#8b3dff]" />
+          <span className="font-mono text-xs font-bold uppercase tracking-wider text-white bg-slate-900 px-3.5 py-1.5 rounded-md border border-slate-800 flex items-center gap-2 shadow-sm">
+            <Shield className="w-3.5 h-3.5 text-white" />
             ATT&CK® Enterprise Matrix
           </span>
-          <span className="text-gray-300 text-xs font-mono">
+          <span className="text-slate-900 text-xs font-mono font-bold">
             14 Tactics • 250+ Verified TTPs
           </span>
         </div>
-        <span className="text-xs text-gray-400 font-mono hidden sm:inline">
+        <span className="text-xs text-slate-600 font-mono font-medium hidden sm:inline">
           Full Telemetry & D3FEND Mapping
         </span>
       </div>
@@ -447,14 +449,14 @@ export const MitreMatrixPreview = () => {
         {keyTactics.map((tactic, tIdx) => (
           <div
             key={tIdx}
-            className="flex flex-col border border-white/10 rounded-xl bg-[#090415] p-3 shadow-md hover:border-[#8b3dff]/40 transition-colors"
+            className="flex flex-col border border-slate-200 rounded-xl bg-slate-50/70 p-3.5 shadow-xs hover:border-slate-400 hover:shadow-md transition-all"
           >
             {/* Tactic Header */}
-            <div className="pb-2 border-b border-white/10 mb-2">
-              <h4 className="text-xs font-bold text-white tracking-tight leading-tight truncate">
+            <div className="pb-2 border-b border-slate-200 mb-2.5">
+              <h4 className="text-xs font-bold text-slate-900 tracking-tight leading-tight truncate">
                 {tactic.name}
               </h4>
-              <span className="text-[10px] text-[#8b3dff] font-mono font-semibold block mt-0.5">
+              <span className="text-[10px] text-slate-500 font-mono font-semibold block mt-0.5">
                 {tactic.countText}
               </span>
             </div>
@@ -471,13 +473,13 @@ export const MitreMatrixPreview = () => {
                       subCount: tech.subCount,
                     })
                   }
-                  className="w-full text-left p-2 rounded-lg text-[11px] leading-tight border bg-[#0f0720]/90 border-white/10 text-gray-300 hover:bg-[#1b0c3a] hover:border-[#8b3dff]/50 hover:text-white transition-all flex items-center justify-between group cursor-pointer"
+                  className="w-full text-left p-2 rounded-lg text-[11px] leading-tight border bg-white border-slate-200 text-slate-800 hover:bg-slate-900 hover:border-slate-900 hover:text-white transition-all flex items-center justify-between group cursor-pointer shadow-xs"
                 >
-                  <span className="truncate pr-1 font-medium text-gray-200 group-hover:text-white">
+                  <span className="truncate pr-1 font-semibold text-slate-800 group-hover:text-white">
                     {tech.title}
                   </span>
                   {tech.subCount && (
-                    <span className="text-[9px] font-mono font-bold text-[#c084fc] bg-[#8b3dff]/20 px-1 py-0.5 rounded border border-[#8b3dff]/30 shrink-0">
+                    <span className="text-[9px] font-mono font-bold text-slate-700 bg-slate-100 px-1.5 py-0.5 rounded border border-slate-200 group-hover:bg-slate-800 group-hover:text-white group-hover:border-slate-700 shrink-0 transition-colors">
                       +{tech.subCount}
                     </span>
                   )}
@@ -490,43 +492,43 @@ export const MitreMatrixPreview = () => {
 
       {/* Technique Detail Modal */}
       {selectedTech && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md animate-fadeIn">
-          <div className="relative w-full max-w-lg rounded-2xl border border-[#8b3dff]/40 bg-[#0c0418] p-6 shadow-[0_0_50px_rgba(139,61,255,0.3)]">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-md animate-fadeIn">
+          <div className="relative w-full max-w-lg rounded-2xl border border-slate-200 bg-white p-6 shadow-2xl text-slate-900">
             <button
               onClick={() => setSelectedTech(null)}
-              className="absolute top-4 right-4 text-gray-400 hover:text-white p-1 rounded-full bg-white/5 hover:bg-white/10 cursor-pointer"
+              className="absolute top-4 right-4 text-slate-400 hover:text-slate-800 p-1 rounded-full bg-slate-100 hover:bg-slate-200 cursor-pointer"
             >
               <X className="w-4 h-4" />
             </button>
 
             <div className="flex items-center gap-2 mb-3">
-              <span className="font-mono text-[10px] font-bold text-[#8b3dff] bg-[#8b3dff]/15 px-2 py-0.5 rounded border border-[#8b3dff]/30 uppercase">
+              <span className="font-mono text-[10px] font-bold text-white bg-slate-900 px-2.5 py-0.5 rounded border border-slate-800 uppercase">
                 {selectedTech.tactic} Tactic
               </span>
               {selectedTech.subCount && (
-                <span className="font-mono text-[10px] font-bold text-cyan-400 bg-cyan-950/50 px-2 py-0.5 rounded border border-cyan-500/30">
+                <span className="font-mono text-[10px] font-bold text-slate-800 bg-slate-100 px-2.5 py-0.5 rounded border border-slate-300">
                   +{selectedTech.subCount} Sub-techniques
                 </span>
               )}
             </div>
 
-            <h3 className="text-xl font-sans font-bold text-white mb-2">
+            <h3 className="text-xl font-sans font-bold text-slate-900 mb-2">
               {selectedTech.title}
             </h3>
 
-            <p className="text-gray-300 text-xs leading-relaxed mb-4">
-              ATLAS continuously monitors adversary TTPs associated with <strong className="text-white">{selectedTech.title}</strong> across enterprise environments, executing automated defensive playbooks to contain malicious behavior.
+            <p className="text-slate-600 text-xs leading-relaxed mb-4">
+              ATLAS continuously monitors adversary TTPs associated with <strong className="text-slate-900">{selectedTech.title}</strong> across enterprise environments, executing automated defensive playbooks to contain malicious behavior.
             </p>
 
-            <div className="p-3 rounded-xl bg-white/5 border border-white/10 space-y-2 mb-5 text-xs">
-              <div className="flex items-center justify-between text-gray-300 font-medium">
+            <div className="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-2 mb-5 text-xs">
+              <div className="flex items-center justify-between text-slate-800 font-semibold">
                 <span className="flex items-center gap-1.5">
-                  <CheckCircle className="w-3.5 h-3.5 text-[#8b3dff]" />
+                  <CheckCircle className="w-3.5 h-3.5 text-slate-900" />
                   Recommended D3FEND Mechanism
                 </span>
-                <span className="text-[#8b3dff] font-mono">D3-TTP</span>
+                <span className="text-slate-900 font-mono font-bold">D3-TTP</span>
               </div>
-              <p className="text-gray-400 text-[11px]">
+              <p className="text-slate-600 text-[11px]">
                 Automated perimeter isolation, credential hardening, and process integrity auditing deployed automatically.
               </p>
             </div>
@@ -534,15 +536,15 @@ export const MitreMatrixPreview = () => {
             <div className="flex items-center justify-end gap-3">
               <button
                 onClick={() => setSelectedTech(null)}
-                className="px-4 py-2 text-xs font-semibold text-gray-300 hover:text-white cursor-pointer"
+                className="px-4 py-2 text-xs font-semibold text-slate-600 hover:text-slate-900 cursor-pointer"
               >
                 Close
               </button>
               <a
-                href="https://attack.mitre.org"
+                href="https://attack.mitre.org/matrices/enterprise/"
                 target="_blank"
-                rel="noopener noreferrer"
-                className="px-4 py-2 rounded-xl bg-[#8b3dff] text-white text-xs font-semibold hover:bg-[#9b5cff] flex items-center gap-1.5"
+                rel="noreferrer"
+                className="px-4 py-2 text-xs font-semibold text-white bg-slate-900 hover:bg-slate-800 rounded-lg transition-colors flex items-center gap-1.5 cursor-pointer shadow-sm"
               >
                 Official MITRE ATT&CK <ExternalLink className="w-3.5 h-3.5" />
               </a>
@@ -563,36 +565,48 @@ export function ATLASFeatures() {
 
         {/* Video Wrapper (Extra Large) */}
         <div className="relative w-full max-w-[1400px] mx-auto px-2 sm:px-6 lg:px-8 flex items-center justify-center">
-          <video
-            autoPlay
-            loop
-            muted
-            playsInline
-            className="w-full h-auto max-h-[92vh] object-cover rounded-2xl md:rounded-3xl"
-          >
-            <source src={flowVideo} type="video/mp4" />
-            <source src="/flow_video.mp4" type="video/mp4" />
-          </video>
+          <div className="relative w-full overflow-hidden rounded-2xl md:rounded-3xl">
+            <video
+              autoPlay
+              loop
+              muted
+              playsInline
+              className="w-full h-auto max-h-[92vh] object-cover rounded-2xl md:rounded-3xl"
+            >
+              <source src={flowVideo} type="video/mp4" />
+              <source src="/flow_video.mp4" type="video/mp4" />
+            </video>
 
-          {/* 4-Way Gradient Edge Masking for Seamless Integration */}
-          <div className="absolute inset-0 bg-gradient-to-b from-[#07030f] via-transparent to-[#07030f] opacity-80 pointer-events-none" />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#07030f] via-transparent to-[#07030f] opacity-70 pointer-events-none" />
+            {/* Seamless deep edge feathering into background */}
+            <div className="absolute inset-0 pointer-events-none rounded-2xl md:rounded-3xl shadow-[inset_0_0_60px_30px_#07030f]" />
+          </div>
         </div>
       </div>
 
-      <div className="mx-auto max-w-5xl px-4">
+      <div className="mx-auto max-w-[1400px] px-4 sm:px-6 lg:px-8">
         {/* Section label */}
-        <div className="mb-10 text-left px-2">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: '-50px' }}
+          transition={{ duration: 0.55 }}
+          className="mb-10 text-left px-2"
+        >
           <p className="text-[11px] font-semibold text-[#8b3dff] tracking-[0.2em] uppercase mb-3">Capabilities</p>
           <h2 className="text-3xl md:text-4xl font-sans font-bold text-white">
             What ATLAS actually does.
           </h2>
-        </div>
+        </motion.div>
 
         <div className="grid border border-white/8 rounded-2xl overflow-hidden md:grid-cols-2">
 
           {/* ── Cell 01: APT Attribution + threat map ── */}
-          <div>
+          <motion.div
+            initial={{ opacity: 0, y: 25 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: '-50px' }}
+            transition={{ duration: 0.55 }}
+          >
             <div className="p-6 sm:p-10">
               <span className="flex items-center gap-2 text-gray-500 text-sm">
                 <Shield className="size-4 text-[#8b3dff]" />
@@ -610,62 +624,132 @@ export function ATLASFeatures() {
                 <ThreatMap />
               </div>
             </div>
-          </div>
+          </motion.div>
 
           {/* ── Cell 02: Dark Web Surveillance ── */}
-          <div className="overflow-hidden border-t border-white/8 md:border-0 md:border-l bg-[#08030f] p-6 sm:p-10">
-            <div className="relative z-10">
+          <div className="overflow-hidden border-t border-white/8 md:border-0 md:border-l bg-[#08030f] p-6 sm:p-10 flex flex-col justify-between">
+            <div className="relative z-10 mb-4">
               <span className="flex items-center gap-2 text-gray-500 text-sm">
                 <Eye className="size-4 text-[#8b3dff]" />
                 <span className="font-mono text-[#8b3dff] font-bold text-xs tracking-wider">02</span>
                 Real-Time & Historical Dark Web Surveillance
               </span>
-              <p className="my-6 text-xl font-semibold text-white leading-snug">
+              <p className="mt-4 mb-2 text-xl font-semibold text-white leading-snug">
                 Continuous monitoring of underground sources to detect data leaks, exposure, and emerging risks.
               </p>
             </div>
 
-            {/* Live dark web feed mock */}
-            <div aria-hidden className="flex flex-col gap-6">
-              <div>
+            {/* Live dark web feed mock (4 conversations loading one by one) */}
+            <div aria-hidden className="flex flex-col gap-4">
+              {/* Msg 1 */}
+              <motion.div
+                initial={{ opacity: 0, y: 15 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: '-40px' }}
+                transition={{ duration: 0.45, delay: 0.1 }}
+              >
                 <div className="flex items-center gap-2 mb-1.5">
                   <span className="flex justify-center items-center size-5 rounded-full border border-white/10">
                     <span className="size-3 rounded-full bg-[#8b3dff] animate-pulse" />
                   </span>
                   <span className="text-gray-500 text-xs">Dark Forum · 3 min ago</span>
                 </div>
-                <div className="rounded-lg bg-white/5 border border-white/8 mt-1 w-4/5 p-3 text-xs text-gray-300">
+                <div className="rounded-lg bg-white/5 border border-white/8 mt-1 w-5/6 p-3 text-xs text-gray-300">
                   Selling 2.4M finance sector records — verified fresh. PM for sample.
                 </div>
-              </div>
-              <div>
-                <div className="rounded-lg mb-1.5 ml-auto w-4/5 bg-[#8b3dff]/20 border border-[#8b3dff]/30 p-3 text-xs text-[#c084fc]">
+              </motion.div>
+
+              {/* Msg 2 */}
+              <motion.div
+                initial={{ opacity: 0, y: 15 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: '-40px' }}
+                transition={{ duration: 0.45, delay: 0.35 }}
+              >
+                <div className="rounded-lg mb-1.5 ml-auto w-5/6 bg-[#8b3dff]/20 border border-[#8b3dff]/30 p-3 text-xs text-[#c084fc]">
                   ATLAS ALERT: Credential dump detected. 847 hashes matched against monitored targets. Escalated to SOC.
                 </div>
                 <span className="text-gray-500 block text-right text-xs">Now · Auto-triaged</span>
+              </motion.div>
+
+              {/* Msg 3 */}
+              <motion.div
+                initial={{ opacity: 0, y: 15 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: '-40px' }}
+                transition={{ duration: 0.45, delay: 0.6 }}
+              >
+                <div className="flex items-center gap-2 mb-1.5">
+                  <span className="flex justify-center items-center size-5 rounded-full border border-white/10">
+                    <span className="size-2.5 rounded-full bg-red-500 animate-ping" />
+                  </span>
+                  <span className="text-gray-500 text-xs">Ransomware Leak Site · 14 min ago</span>
+                </div>
+                <div className="rounded-lg bg-white/5 border border-white/8 mt-1 w-5/6 p-3 text-xs text-gray-300">
+                  Exfiltrated 180GB internal source repositories & API keys listed for auction.
+                </div>
+              </motion.div>
+
+              {/* Msg 4 */}
+              <motion.div
+                initial={{ opacity: 0, y: 15 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: '-40px' }}
+                transition={{ duration: 0.45, delay: 0.85 }}
+              >
+                <div className="rounded-lg mb-1.5 ml-auto w-5/6 bg-emerald-500/15 border border-emerald-500/30 p-3 text-xs text-emerald-300">
+                  ATLAS ACTION: Revoked 14 compromised API tokens. Isolation playbook executed.
+                </div>
+                <span className="text-gray-500 block text-right text-xs">11 min ago · Auto-mitigated</span>
+              </motion.div>
+            </div>
+          </div>
+
+          {/* ── Cells 03 & 04: Split Showcase Card (Exact image.png cut-off corner layout) ── */}
+          <motion.div 
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: '-50px' }}
+            transition={{ duration: 0.6 }}
+            className="col-span-2 border-t border-white/8 bg-gradient-to-br from-[#0d0720] via-[#07030e] to-[#04010a] p-6 sm:p-10 lg:p-14 overflow-hidden relative min-h-[420px] sm:min-h-[480px] lg:min-h-[520px] flex items-center"
+          >
+            {/* Left Content (Text & CTA) */}
+            <div className="relative z-10 max-w-lg lg:max-w-xl space-y-6">
+              <div className="flex items-center gap-2">
+                <Activity className="size-4 text-[#8b3dff]" />
+                <span className="font-mono text-[#8b3dff] font-bold text-xs tracking-wider uppercase">
+                  03 • Attack Matrix Intelligence
+                </span>
+              </div>
+
+              <h3 className="text-2xl sm:text-3xl lg:text-4xl font-sans font-bold text-white leading-tight tracking-tight">
+                Adversary-Focused Hardening & Matrix Engine
+              </h3>
+
+              <p className="text-gray-300 text-sm sm:text-base leading-relaxed">
+                Actionable recommendations aligned to predicted threat actor behaviour. Identifies sector-targeting adversaries and maps TTPs for proactive defense.
+              </p>
+
+              <div className="pt-2">
+                <a
+                  href="#contact"
+                  className="px-6 py-3 rounded-full border border-white/30 text-white font-medium text-xs sm:text-sm hover:bg-white hover:text-black hover:border-white transition-all inline-flex items-center gap-2.5 cursor-pointer shadow-lg"
+                >
+                  <span>Learn More</span>
+                  <ArrowRight className="w-4 h-4" />
+                </a>
               </div>
             </div>
-          </div>
 
-          {/* ── Cells 03 & 04: text above chart ── */}
-          <div className="col-span-2 flex flex-col border-t border-white/8">
-            <div className="px-6 pt-8 pb-4 md:px-10 md:pt-10">
-              <span className="flex items-center gap-2 text-gray-500 text-sm">
-                <Activity className="size-4 text-[#8b3dff]" />
-                <span className="font-mono text-[#8b3dff] font-bold text-xs tracking-wider">03</span>
-                Adversary-Focused Hardening & Attack Matrix Intelligence
-              </span>
-              <p className="mt-5 text-xl font-semibold text-white leading-snug max-w-lg">
-                Actionable recommendations aligned to predicted threat actor behaviour.{' '}
-                <span className="text-gray-500">
-                  Identifies sector-targeting adversaries and maps TTPs for proactive defense.
-                </span>
-              </p>
+            {/* Right Side Image (Clean corner cut-off, no black box borders) */}
+            <div className="absolute top-6 sm:top-10 lg:top-12 -right-8 sm:-right-12 md:-right-16 lg:-right-20 bottom-0 w-[55%] sm:w-[58%] md:w-[60%] lg:w-[62%] h-[calc(100%-1.5rem)] sm:h-[calc(100%-2.5rem)] overflow-hidden pointer-events-none">
+              <img
+                src={matrixShowcase}
+                alt="Bulk Interception Monitoring Center & Link Analysis"
+                className="w-full h-full object-cover object-left-top rounded-tl-2xl"
+              />
             </div>
-            <MitreMatrixPreview />
-          </div>
-
-
+          </motion.div>
 
         </div>
       </div>

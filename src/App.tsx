@@ -16,7 +16,6 @@ import { ATLASFeatures } from './components/ATLASFeatures';
 import EnterpriseReady from './components/EnterpriseReady';
 import { BrandScroller } from './components/ui/brand-scoller';
 import heroBgVideo from './hero_bg.mp4';
-import navLogo from './nav-logo.png';
 
 export default function App() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -104,7 +103,6 @@ export default function App() {
 
               {/* New ThreatAtlas Logo + Name */}
               <div className="flex items-center gap-2">
-                <img src={navLogo} alt="ThreatAtlas Logo" className="w-7 h-7 object-contain" />
                 <span
                   className="text-white font-bold tracking-tight text-base sm:text-lg"
                   style={{ fontFamily: 'Outfit, sans-serif' }}
@@ -225,20 +223,35 @@ export default function App() {
         <div className="relative z-10 max-w-5xl mx-auto w-full flex flex-col items-center text-center space-y-6 lg:space-y-8 my-auto">
 
           {/* Headline */}
-          <h1 className="text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-sans font-bold text-white tracking-tight leading-[1.08] max-w-4xl">
+          <motion.h1
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, delay: 0.1 }}
+            className="text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-sans font-bold text-white tracking-tight leading-[1.08] max-w-4xl"
+          >
             Intelligence before impact.<br />
             <span className="block font-semibold text-white/95 mt-1 sm:mt-2">
               Every threat. <span className="bg-gradient-to-r from-[#a855f7] via-[#8b3dff] to-[#3b1568] bg-clip-text text-transparent font-extrabold">ONE</span> <span className="text-white">platform.</span>
             </span>
-          </h1>
+          </motion.h1>
 
           {/* Sub-copy */}
-          <p className="text-gray-300 text-sm sm:text-base md:text-lg leading-relaxed max-w-2xl font-normal">
+          <motion.p
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.3 }}
+            className="text-gray-300 text-sm sm:text-base md:text-lg leading-relaxed max-w-2xl font-normal"
+          >
             ATLAS unifies threat intelligence, dark web monitoring, IOC analysis, and MITRE ATT&CK mapping into a single platform that helps security teams identify, investigate, and respond to threats before they escalate.
-          </p>
+          </motion.p>
 
           {/* CTA Buttons Row */}
-          <div className="flex flex-wrap items-center justify-center gap-3 md:gap-4 pt-1">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.48 }}
+            className="flex flex-wrap items-center justify-center gap-3 md:gap-4 pt-1"
+          >
             <button
               onClick={() => handleScroll('contact-form')}
               className="px-6 py-3 rounded-xl bg-gradient-to-r from-[#8b3dff] via-[#9b5cff] to-[#7c2dff] hover:opacity-95 text-white font-semibold text-xs sm:text-sm shadow-[0_0_30px_rgba(139,61,255,0.5)] hover:shadow-[0_0_40px_rgba(139,61,255,0.7)] transition-all duration-300 transform hover:-translate-y-0.5 cursor-pointer flex items-center gap-2"
@@ -251,17 +264,22 @@ export default function App() {
             >
               See the Platform <ChevronRight className="w-4 h-4 opacity-70" />
             </button>
-          </div>
+          </motion.div>
 
           {/* Enterprise Integrations Marquee */}
-          <div className="pt-6 border-t border-white/10 flex flex-col items-center justify-center gap-2 max-w-5xl w-full mt-4 overflow-hidden">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.65 }}
+            className="pt-6 border-t border-white/10 flex flex-col items-center justify-center gap-2 max-w-5xl w-full mt-4 overflow-hidden"
+          >
             <p className="text-xs text-gray-400 leading-relaxed font-normal text-center">
               Native telemetry & SIEM integrations for enterprise SOC operations
             </p>
             <div className="w-full">
               <BrandScroller />
             </div>
-          </div>
+          </motion.div>
 
         </div>
       </section>
@@ -269,9 +287,15 @@ export default function App() {
 
 
       {/* ── Operational Intelligence Header ── */}
-      <div className="bg-[#07030f] pt-20 pb-8 text-center relative z-10 border-t border-brand-border/40">
-        <div className="max-w-7xl mx-auto px-6">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-brand-accent/30 bg-brand-accent/10 mb-4">
+      <motion.div
+        initial={{ opacity: 0, y: 30 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, margin: '-60px' }}
+        transition={{ duration: 0.6, ease: 'easeOut' }}
+        className="bg-[#07030f] pt-20 pb-14 relative z-10 border-t border-brand-border/40"
+      >
+        <div className="relative z-20 max-w-7xl mx-auto px-6 text-center">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-brand-accent/30 bg-brand-accent/10 mb-5">
             <span className="w-1.5 h-1.5 rounded-full bg-brand-accent animate-pulse" />
             <span className="text-[11px] font-mono font-semibold text-brand-accent tracking-[0.2em] uppercase">Operational Intelligence</span>
           </div>
@@ -282,7 +306,7 @@ export default function App() {
             ATLAS replaces 10+ fragmented security tools. Triage IOCs, surveil the dark web, map adversarial TTPs, and run deep OSINT crawls.
           </p>
         </div>
-      </div>
+      </motion.div>
 
       {/* ── Operational Intelligence Auto-Rotating Section (Pills + Feature Panel) ── */}
       <section id="atlas-command-center" className="relative bg-[#07030f] pb-20 pt-4 border-b border-brand-border">
@@ -294,7 +318,13 @@ export default function App() {
         `}</style>
 
         {/* Pill / Tab Bar */}
-        <div className="mb-3 w-full flex justify-center z-20 px-6">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: '-50px' }}
+          transition={{ duration: 0.5 }}
+          className="mb-3 w-full flex justify-center z-20 px-6"
+        >
           <div className="inline-flex flex-wrap justify-center items-center gap-1 p-1 rounded-full border border-white/10 bg-[#090414]/90 backdrop-blur-2xl shadow-[0_10px_30px_rgba(0,0,0,0.6)]">
             {[
               { id: 'ioc', title: 'IOC Intelligence', num: '01' },
@@ -330,10 +360,17 @@ export default function App() {
               </button>
             ))}
           </div>
-        </div>
+        </motion.div>
+
 
         {/* Feature Display Panel */}
-        <div className="relative max-w-6xl mx-auto w-full px-6">
+        <motion.div
+          initial={{ opacity: 0, y: 25 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: '-50px' }}
+          transition={{ duration: 0.55, delay: 0.1 }}
+          className="relative max-w-6xl mx-auto w-full px-6"
+        >
           <div className="relative w-full min-h-[440px] md:min-h-[460px] flex items-center p-2 md:p-4 overflow-hidden transition-all duration-500">
 
             {/* Active Feature Component */}
@@ -344,7 +381,7 @@ export default function App() {
               {activeFeature === 3 && <ExtendedIntelligence isTab={true} />}
             </div>
           </div>
-        </div>
+        </motion.div>
       </section>
 
       <ATLASFeatures />
@@ -353,11 +390,25 @@ export default function App() {
       <EnterpriseReady />
 
       {/* ── Contact Form ────────────────────────────────────────── */}
-      <ContactForm />
+      <motion.div
+        initial={{ opacity: 0, y: 30 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, margin: '-60px' }}
+        transition={{ duration: 0.6 }}
+      >
+        <ContactForm />
+      </motion.div>
       </main>
 
       {/* ── Cinematic Motion Footer ────────────────────────────── */}
-      <CinematicFooter />
+      <motion.div
+        initial={{ opacity: 0 }}
+        whileInView={{ opacity: 1 }}
+        viewport={{ once: true, margin: '-40px' }}
+        transition={{ duration: 0.7 }}
+      >
+        <CinematicFooter />
+      </motion.div>
     </div>
   );
 }

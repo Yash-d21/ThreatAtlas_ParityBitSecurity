@@ -4,7 +4,6 @@ import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { cn } from "../../lib/utils";
 import { ArrowUp, Mail, CheckCircle2, ArrowRight } from "lucide-react";
-import navLogo from "../../nav-logo.png";
 
 // Register ScrollTrigger safely for React
 if (typeof window !== "undefined") {
@@ -372,7 +371,6 @@ export function CinematicFooter() {
 
                   {/* New ThreatAtlas Logo + Name */}
                   <div className="flex items-center gap-1.5">
-                    <img src={navLogo} alt="ThreatAtlas Logo" className="w-5 h-5 object-contain" />
                     <span
                       className="text-white font-bold tracking-tight text-sm"
                       style={{ fontFamily: 'Outfit, sans-serif' }}
