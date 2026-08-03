@@ -1,23 +1,24 @@
 import { useState } from 'react'
 import { Activity, Shield, Eye, Search, X, ExternalLink, Info, CheckCircle, Filter } from 'lucide-react'
 import DottedMap from 'dotted-map'
+import flowVideo from '../flow_video.mp4'
 
 /* ── Dotted world map (threat geography) ── */
 const map = new DottedMap({ height: 55, grid: 'diagonal' })
 const points = map.getPoints()
 
 const ThreatMap = () => (
-  <svg viewBox="0 0 120 60" style={{ background: 'transparent' }} className="w-full opacity-60">
+  <svg viewBox="0 0 120 60" style={{ background: 'transparent' }} className="w-full opacity-100">
     {points.map((point, i) => (
-      <circle key={i} cx={point.x} cy={point.y} r={0.18} fill="rgba(139,61,255,0.55)" />
+      <circle key={i} cx={point.x} cy={point.y} r={0.32} fill="rgba(168,85,247,0.8)" />
     ))}
     {/* Highlighted threat origin markers */}
-    <circle cx={86} cy={24} r={1.2} fill="#8b3dff" opacity={0.9} />
-    <circle cx={86} cy={24} r={2.5} fill="#8b3dff" opacity={0.2} />
-    <circle cx={52} cy={20} r={1.0} fill="#ef4444" opacity={0.9} />
-    <circle cx={52} cy={20} r={2.2} fill="#ef4444" opacity={0.2} />
-    <circle cx={103} cy={30} r={0.9} fill="#f59e0b" opacity={0.9} />
-    <circle cx={103} cy={30} r={2.0} fill="#f59e0b" opacity={0.2} />
+    <circle cx={86} cy={24} r={1.6} fill="#a855f7" opacity={1} />
+    <circle cx={86} cy={24} r={3.2} fill="#a855f7" opacity={0.4} />
+    <circle cx={52} cy={20} r={1.4} fill="#ef4444" opacity={1} />
+    <circle cx={52} cy={20} r={2.8} fill="#ef4444" opacity={0.4} />
+    <circle cx={103} cy={30} r={1.2} fill="#f59e0b" opacity={1} />
+    <circle cx={103} cy={30} r={2.5} fill="#f59e0b" opacity={0.4} />
   </svg>
 )
 
@@ -357,119 +358,143 @@ export const REAL_MITRE_DATA = [
       "Disk Structure Wipe (2)",
       "Endpoint Denial of Service (2)",
       "Financial Theft",
-      "Firmware Corruption",
-      "Inhibit System Recovery",
-      "Network Denial of Service (2)",
-      "Operational Technology Impairment",
-      "Resource Hijacking",
-      "Service Stop",
-      "System Shutdown/Reboot"
+      "Firmware Corruption"
     ]
   }
 ]
 
 export const MitreMatrixPreview = () => {
-  const [selectedTech, setSelectedTech] = useState<{ tactic: string; title: string; subCount?: string; raw: string } | null>(null)
+  const [selectedTech, setSelectedTech] = useState<{ tactic: string; title: string; subCount?: string } | null>(null)
 
-  // Helper to split "Active Scanning (3)" into title and subtechnique count
-  const parseTech = (str: string) => {
-    const match = str.match(/^(.*?)(?:\s*\((\d+)\))?$/)
-    if (match) {
-      return {
-        title: match[1].trim(),
-        subCount: match[2],
-      }
+  // 6 Primary Enterprise Tactics that cover the killchain cleanly without scrolling
+  const keyTactics = [
+    {
+      name: "Reconnaissance",
+      countText: "12 techniques",
+      techniques: [
+        { title: "Active Scanning", subCount: "3" },
+        { title: "Phishing for Info", subCount: "4" },
+        { title: "Search Public DBs", subCount: "5" },
+      ]
+    },
+    {
+      name: "Initial Access",
+      countText: "11 techniques",
+      techniques: [
+        { title: "Drive-by Compromise" },
+        { title: "Exploit Public App" },
+        { title: "Phishing", subCount: "4" },
+      ]
+    },
+    {
+      name: "Execution",
+      countText: "20 techniques",
+      techniques: [
+        { title: "Command & Scripting", subCount: "13" },
+        { title: "Native API" },
+        { title: "Scheduled Task/Job", subCount: "5" },
+      ]
+    },
+    {
+      name: "Persistence",
+      countText: "22 techniques",
+      techniques: [
+        { title: "Account Manipulation", subCount: "7" },
+        { title: "Boot Autostart", subCount: "14" },
+        { title: "Create Account", subCount: "3" },
+      ]
+    },
+    {
+      name: "Credential Access",
+      countText: "17 techniques",
+      techniques: [
+        { title: "Brute Force", subCount: "4" },
+        { title: "OS Credential Dumping", subCount: "8" },
+        { title: "MFA Interception" },
+      ]
+    },
+    {
+      name: "Defense Evasion",
+      countText: "30 techniques",
+      techniques: [
+        { title: "Indicator Removal", subCount: "8" },
+        { title: "Masquerading", subCount: "12" },
+        { title: "Obfuscated Files", subCount: "18" },
+      ]
     }
-    return { title: str, subCount: undefined }
-  }
+  ]
 
   return (
-    <div className="relative w-full pt-4 pb-4 px-3 sm:px-6 bg-[#05020a]">
-      {/* Matrix Controls Header Bar */}
-      <div className="flex items-center justify-between gap-3 mb-4 p-3 rounded-xl border border-white/10 bg-[#0a0418]/90 backdrop-blur-md">
+    <div className="relative w-full pt-2 pb-2 px-2 sm:px-4 bg-[#05020a] rounded-2xl border border-white/10">
+      {/* Matrix Clean Header */}
+      <div className="flex flex-wrap items-center justify-between gap-3 mb-5 p-3.5 rounded-xl border border-white/10 bg-[#0a0418]/90">
         <div className="flex items-center gap-3">
-          <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#8b3dff] bg-[#8b3dff]/15 px-2.5 py-1 rounded-md border border-[#8b3dff]/30 flex items-center gap-1.5 shrink-0">
-            <Shield className="w-3 h-3 text-[#8b3dff]" />
-            ATT&CK® Enterprise Matrix v14.1
+          <span className="font-mono text-xs font-bold uppercase tracking-wider text-[#8b3dff] bg-[#8b3dff]/15 px-3 py-1 rounded-md border border-[#8b3dff]/30 flex items-center gap-2">
+            <Shield className="w-3.5 h-3.5 text-[#8b3dff]" />
+            ATT&CK® Enterprise Matrix
           </span>
-          <span className="text-gray-400 text-xs font-mono hidden sm:inline">
-            15 Tactics • 254 Techniques
+          <span className="text-gray-300 text-xs font-mono">
+            14 Tactics • 250+ Verified TTPs
           </span>
         </div>
-
-        <span className="text-[10px] text-gray-500 font-mono shrink-0 hidden sm:inline">
-          ← Drag horizontally to view all 15 columns →
+        <span className="text-xs text-gray-400 font-mono hidden sm:inline">
+          Full Telemetry & D3FEND Mapping
         </span>
       </div>
 
-      {/* Horizontal Scrollable Tactic Columns Matrix Container */}
-      <div className="w-full overflow-x-auto rounded-xl border border-white/10 bg-[#070311] p-3 shadow-2xl custom-scrollbar">
-        <div className="inline-flex gap-2.5 min-w-max">
-          {REAL_MITRE_DATA.map((tactic, tIdx) => {
-            return (
-              <div
-                key={tIdx}
-                className="w-[180px] shrink-0 flex flex-col border border-white/10 rounded-xl bg-[#090415] overflow-hidden shadow-lg"
-              >
-                {/* Column Header */}
-                <div className="bg-gradient-to-b from-[#180933] to-[#0c051a] p-2.5 border-b border-white/10 text-center sticky top-0 z-10">
-                  <h4 className="text-xs font-semibold text-white tracking-tight leading-tight">
-                    {tactic.name}
-                  </h4>
-                  <span className="text-[10px] text-[#8b3dff] font-mono font-medium block mt-0.5">
-                    {tactic.countText}
+      {/* Non-scrollable Static Grid */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3">
+        {keyTactics.map((tactic, tIdx) => (
+          <div
+            key={tIdx}
+            className="flex flex-col border border-white/10 rounded-xl bg-[#090415] p-3 shadow-md hover:border-[#8b3dff]/40 transition-colors"
+          >
+            {/* Tactic Header */}
+            <div className="pb-2 border-b border-white/10 mb-2">
+              <h4 className="text-xs font-bold text-white tracking-tight leading-tight truncate">
+                {tactic.name}
+              </h4>
+              <span className="text-[10px] text-[#8b3dff] font-mono font-semibold block mt-0.5">
+                {tactic.countText}
+              </span>
+            </div>
+
+            {/* Techniques List */}
+            <div className="space-y-1.5">
+              {tactic.techniques.map((tech, techIdx) => (
+                <button
+                  key={techIdx}
+                  onClick={() =>
+                    setSelectedTech({
+                      tactic: tactic.name,
+                      title: tech.title,
+                      subCount: tech.subCount,
+                    })
+                  }
+                  className="w-full text-left p-2 rounded-lg text-[11px] leading-tight border bg-[#0f0720]/90 border-white/10 text-gray-300 hover:bg-[#1b0c3a] hover:border-[#8b3dff]/50 hover:text-white transition-all flex items-center justify-between group cursor-pointer"
+                >
+                  <span className="truncate pr-1 font-medium text-gray-200 group-hover:text-white">
+                    {tech.title}
                   </span>
-                </div>
-
-                {/* Vertical Technique Stack */}
-                <div className="p-1.5 space-y-1.5 max-h-[500px] overflow-y-auto custom-scrollbar">
-                  {tactic.techniques.map((techStr, techIdx) => {
-                    const { title, subCount } = parseTech(techStr)
-
-                    return (
-                      <button
-                        key={techIdx}
-                        onClick={() =>
-                          setSelectedTech({
-                            tactic: tactic.name,
-                            title,
-                            subCount,
-                            raw: techStr,
-                          })
-                        }
-                        className="w-full text-left p-2 rounded-lg text-[11px] leading-tight transition-all duration-200 relative group flex items-start justify-between border bg-[#0f0720]/90 border-white/10 text-gray-300 hover:bg-[#1b0c3a] hover:border-[#8b3dff]/50 hover:text-white"
-                      >
-                        <span className="truncate pr-1 font-medium leading-snug">
-                          {title}
-                        </span>
-
-                        {/* Subtechnique side indicator and count badge */}
-                        {subCount !== undefined && (
-                          <div className="flex items-center gap-1 shrink-0 mt-0.5">
-                            <span className="text-[9.5px] font-mono font-semibold text-[#c084fc] bg-[#8b3dff]/20 px-1 py-0.2 rounded border border-[#8b3dff]/30">
-                              ({subCount})
-                            </span>
-                            {/* Vertical side indicator matching MITRE ATT&CK Matrix screenshot */}
-                            <span className="w-1 h-3.5 rounded-full bg-brand-accent/60 group-hover:bg-brand-accent transition-colors" />
-                          </div>
-                        )}
-                      </button>
-                    )
-                  })}
-                </div>
-              </div>
-            )
-          })}
-        </div>
+                  {tech.subCount && (
+                    <span className="text-[9px] font-mono font-bold text-[#c084fc] bg-[#8b3dff]/20 px-1 py-0.5 rounded border border-[#8b3dff]/30 shrink-0">
+                      +{tech.subCount}
+                    </span>
+                  )}
+                </button>
+              ))}
+            </div>
+          </div>
+        ))}
       </div>
 
-      {/* Technique Interactive Modal Drawer */}
+      {/* Technique Detail Modal */}
       {selectedTech && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md animate-fadeIn">
-          <div className="relative w-full max-w-lg rounded-2xl border border-brand-accent/40 bg-[#0c0418] p-6 shadow-[0_0_50px_rgba(139,61,255,0.3)]">
+          <div className="relative w-full max-w-lg rounded-2xl border border-[#8b3dff]/40 bg-[#0c0418] p-6 shadow-[0_0_50px_rgba(139,61,255,0.3)]">
             <button
               onClick={() => setSelectedTech(null)}
-              className="absolute top-4 right-4 text-gray-400 hover:text-white p-1 rounded-full bg-white/5 hover:bg-white/10"
+              className="absolute top-4 right-4 text-gray-400 hover:text-white p-1 rounded-full bg-white/5 hover:bg-white/10 cursor-pointer"
             >
               <X className="w-4 h-4" />
             </button>
@@ -480,26 +505,26 @@ export const MitreMatrixPreview = () => {
               </span>
               {selectedTech.subCount && (
                 <span className="font-mono text-[10px] font-bold text-cyan-400 bg-cyan-950/50 px-2 py-0.5 rounded border border-cyan-500/30">
-                  {selectedTech.subCount} Sub-techniques
+                  +{selectedTech.subCount} Sub-techniques
                 </span>
               )}
             </div>
 
-            <h3 className="text-xl font-display font-semibold text-white mb-2">
+            <h3 className="text-xl font-sans font-bold text-white mb-2">
               {selectedTech.title}
             </h3>
 
-            <p className="text-gray-400 text-xs leading-relaxed mb-4">
+            <p className="text-gray-300 text-xs leading-relaxed mb-4">
               ATLAS continuously monitors adversary TTPs associated with <strong className="text-white">{selectedTech.title}</strong> across enterprise environments, executing automated defensive playbooks to contain malicious behavior.
             </p>
 
             <div className="p-3 rounded-xl bg-white/5 border border-white/10 space-y-2 mb-5 text-xs">
               <div className="flex items-center justify-between text-gray-300 font-medium">
                 <span className="flex items-center gap-1.5">
-                  <CheckCircle className="w-3.5 h-3.5 text-brand-accent" />
+                  <CheckCircle className="w-3.5 h-3.5 text-[#8b3dff]" />
                   Recommended D3FEND Mechanism
                 </span>
-                <span className="text-brand-accent font-mono">D3-TTP</span>
+                <span className="text-[#8b3dff] font-mono">D3-TTP</span>
               </div>
               <p className="text-gray-400 text-[11px]">
                 Automated perimeter isolation, credential hardening, and process integrity auditing deployed automatically.
@@ -509,7 +534,7 @@ export const MitreMatrixPreview = () => {
             <div className="flex items-center justify-end gap-3">
               <button
                 onClick={() => setSelectedTech(null)}
-                className="px-4 py-2 text-xs font-semibold text-gray-300 hover:text-white"
+                className="px-4 py-2 text-xs font-semibold text-gray-300 hover:text-white cursor-pointer"
               >
                 Close
               </button>
@@ -517,7 +542,7 @@ export const MitreMatrixPreview = () => {
                 href="https://attack.mitre.org"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn-pill text-xs flex items-center gap-1.5"
+                className="px-4 py-2 rounded-xl bg-[#8b3dff] text-white text-xs font-semibold hover:bg-[#9b5cff] flex items-center gap-1.5"
               >
                 Official MITRE ATT&CK <ExternalLink className="w-3.5 h-3.5" />
               </a>
@@ -531,13 +556,35 @@ export const MitreMatrixPreview = () => {
 
 export function ATLASFeatures() {
   return (
-    <section className="px-4 py-16 md:py-28 bg-brand-dark border-b border-brand-border">
-      <div className="mx-auto max-w-5xl">
+    <section className="py-16 md:py-28 bg-[#07030f] border-b border-brand-border">
+      
+      {/* Seamless Edge-to-Edge Showcase Video */}
+      <div className="relative mb-24 w-full overflow-hidden">
 
+        {/* Video Wrapper (Extra Large) */}
+        <div className="relative w-full max-w-[1400px] mx-auto px-2 sm:px-6 lg:px-8 flex items-center justify-center">
+          <video
+            autoPlay
+            loop
+            muted
+            playsInline
+            className="w-full h-auto max-h-[92vh] object-cover rounded-2xl md:rounded-3xl"
+          >
+            <source src={flowVideo} type="video/mp4" />
+            <source src="/flow_video.mp4" type="video/mp4" />
+          </video>
+
+          {/* 4-Way Gradient Edge Masking for Seamless Integration */}
+          <div className="absolute inset-0 bg-gradient-to-b from-[#07030f] via-transparent to-[#07030f] opacity-80 pointer-events-none" />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#07030f] via-transparent to-[#07030f] opacity-70 pointer-events-none" />
+        </div>
+      </div>
+
+      <div className="mx-auto max-w-5xl px-4">
         {/* Section label */}
         <div className="mb-10 text-left px-2">
           <p className="text-[11px] font-semibold text-[#8b3dff] tracking-[0.2em] uppercase mb-3">Capabilities</p>
-          <h2 className="text-3xl md:text-4xl font-display font-medium text-white">
+          <h2 className="text-3xl md:text-4xl font-sans font-bold text-white">
             What ATLAS actually does.
           </h2>
         </div>
@@ -559,10 +606,7 @@ export function ATLASFeatures() {
 
             <div aria-hidden className="relative">
               {/* Map */}
-              <div className="relative overflow-hidden">
-                <div className="absolute inset-0 z-[1]"
-                  style={{ background: 'radial-gradient(ellipse at center bottom, #07030f 0%, transparent 70%)' }}
-                />
+              <div className="relative overflow-hidden p-3 md:p-4">
                 <ThreatMap />
               </div>
             </div>

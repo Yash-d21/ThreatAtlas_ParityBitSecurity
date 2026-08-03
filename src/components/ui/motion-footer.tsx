@@ -4,6 +4,7 @@ import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { cn } from "../../lib/utils";
 import { ArrowUp, Mail, CheckCircle2, ArrowRight } from "lucide-react";
+import navLogo from "../../nav-logo.png";
 
 // Register ScrollTrigger safely for React
 if (typeof window !== "undefined") {
@@ -81,16 +82,6 @@ const STYLES = `
   border: 1px solid var(--pill-border);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
-  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.footer-glass-pill:hover {
-  background: linear-gradient(145deg, var(--pill-bg-1-hover) 0%, var(--pill-bg-2-hover) 100%);
-  border-color: var(--pill-border-hover);
-  box-shadow: 
-      0 20px 40px -10px var(--pill-shadow-hover), 
-      inset 0 1px 1px var(--pill-highlight-hover);
-  color: #ffffff;
 }
 
 /* Giant Background Text Masking */
@@ -284,11 +275,11 @@ export function CinematicFooter() {
       */}
       <div
         ref={wrapperRef}
-        className="relative h-[540px] md:h-[520px] w-full"
+        className="relative h-[640px] sm:h-[540px] md:h-[520px] w-full"
         style={{ clipPath: "polygon(0% 0, 100% 0%, 100% 100%, 0 100%)" }}
       >
         {/* Fixed footer underneath */}
-        <footer className="fixed bottom-0 left-0 flex h-[540px] md:h-[520px] w-full flex-col justify-between overflow-hidden bg-[#07030f] text-white cinematic-footer-wrapper border-t border-brand-border">
+        <footer className="fixed bottom-0 left-0 flex h-[640px] sm:h-[540px] md:h-[520px] w-full flex-col justify-between overflow-hidden bg-[#07030f] text-white cinematic-footer-wrapper border-t border-brand-border">
           
           {/* Ambient Light & Grid Background */}
           <div className="footer-aurora absolute left-1/2 top-1/2 h-[50vh] w-[75vw] -translate-x-1/2 -translate-y-1/2 animate-footer-breathe rounded-[50%] blur-[80px] pointer-events-none z-0" />
@@ -297,7 +288,7 @@ export function CinematicFooter() {
           {/* Giant background text */}
           <div
             ref={giantTextRef}
-            className="footer-giant-bg-text absolute -bottom-[1vh] left-1/2 -translate-x-1/2 whitespace-nowrap z-0 pointer-events-none select-none"
+            className="footer-giant-bg-text absolute -bottom-[6vh] left-1/2 -translate-x-1/2 whitespace-nowrap z-0 pointer-events-none select-none"
           >
             ATLAS
           </div>
@@ -354,11 +345,41 @@ export function CinematicFooter() {
             <div className="grid grid-cols-2 md:grid-cols-6 gap-6 mb-4 text-left">
               {/* Column 1: ParityBit Branding & Contact */}
               <div className="col-span-2 space-y-2.5 pr-0 md:pr-4">
-                <div className="flex items-center gap-2">
-                  <svg className="w-4 h-4 text-brand-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
-                    <path d="M12 2L2 7l10 5 10-5-10-5zM2 7v10l10 5V12L2 7zM22 7v10l-10 5V12l10-5z" />
-                  </svg>
-                  <span className="text-white font-bold tracking-tight text-base" style={{ fontFamily: 'Outfit, sans-serif' }}>paritybit</span>
+                <div className="flex items-center gap-3">
+                  {/* Original ParityBit Security Logo */}
+                  <div className="flex items-center gap-2">
+                    <svg className="w-[18px] h-[18px] text-brand-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
+                      <path d="M12 2L2 7l10 5 10-5-10-5zM2 7v10l10 5V12L2 7zM22 7v10l-10 5V12l10-5z" />
+                    </svg>
+                    <div className="flex flex-col leading-none">
+                      <span
+                        className="text-white font-bold tracking-tight"
+                        style={{ fontSize: 13.5, fontFamily: 'Outfit, sans-serif' }}
+                      >
+                        paritybit
+                      </span>
+                      <span
+                        className="text-[#8b3dff] font-semibold tracking-wider flex items-center"
+                        style={{ fontSize: 8.5, fontFamily: 'Outfit, sans-serif', marginTop: '0.5px' }}
+                      >
+                        security<span className="text-[#8b3dff]/60 ml-0.5">&gt;</span>
+                      </span>
+                    </div>
+                  </div>
+
+                  {/* Vertical Divider */}
+                  <div className="h-4 w-px bg-white/20" />
+
+                  {/* New ThreatAtlas Logo + Name */}
+                  <div className="flex items-center gap-1.5">
+                    <img src={navLogo} alt="ThreatAtlas Logo" className="w-5 h-5 object-contain" />
+                    <span
+                      className="text-white font-bold tracking-tight text-sm"
+                      style={{ fontFamily: 'Outfit, sans-serif' }}
+                    >
+                      ThreatAtlas
+                    </span>
+                  </div>
                 </div>
                 <p className="text-[11px] text-gray-400 leading-relaxed font-medium">
                   Cybersecurity that actually works. Evidence-first tooling and services for teams that need the signal, not the noise.
