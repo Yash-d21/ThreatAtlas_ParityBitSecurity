@@ -15,6 +15,8 @@ import ContactForm from './components/ContactForm';
 import { ATLASFeatures } from './components/ATLASFeatures';
 import EnterpriseReady from './components/EnterpriseReady';
 import { BrandScroller } from './components/ui/brand-scoller';
+import { ATLASBeam } from './components/ui/atlas-beam';
+import IntegrationsSection from './components/IntegrationsSection';
 import heroBgVideo from './hero_bg.mp4';
 
 export default function App() {
@@ -231,7 +233,7 @@ export default function App() {
           >
             Intelligence before impact.<br />
             <span className="block font-semibold text-white/95 mt-1 sm:mt-2">
-              Every threat. <span className="bg-gradient-to-r from-[#a855f7] via-[#8b3dff] to-[#3b1568] bg-clip-text text-transparent font-extrabold">ONE</span> <span className="text-white">platform.</span>
+              Every threat. <span className="text-[#8b3dff] font-extrabold">ONE</span> <span className="text-white">platform.</span>
             </span>
           </motion.h1>
 
@@ -242,7 +244,7 @@ export default function App() {
             transition={{ duration: 0.6, delay: 0.3 }}
             className="text-gray-300 text-sm sm:text-base md:text-lg leading-relaxed max-w-2xl font-normal"
           >
-            ATLAS unifies threat intelligence, dark web monitoring, IOC analysis, and MITRE ATT&CK mapping into a single platform that helps security teams identify, investigate, and respond to threats before they escalate.
+            ParityBit Threat Intel ATLAS unifies threat intelligence, dark web monitoring, IOC analysis, and MITRE ATT&CK mapping into a single platform that helps security teams identify, investigate, and respond to threats before they escalate.
           </motion.p>
 
           {/* CTA Buttons Row */}
@@ -284,6 +286,27 @@ export default function App() {
         </div>
       </section>
 
+      {/* ── Integrations Section ────────────────────────────── */}
+      <IntegrationsSection />
+
+      {/* ── ThreatAtlas Intelligence Engine Animated Beam Section ── */}
+      <section className="bg-[#07030f] py-14 px-4 sm:px-6 relative z-10 border-t border-brand-border/40 overflow-hidden">
+        <div className="max-w-6xl mx-auto flex flex-col items-center gap-8">
+          <div className="text-center space-y-2">
+            <span className="text-[11px] font-mono font-semibold text-[#8b3dff] tracking-[0.25em] uppercase">Unified Pipeline</span>
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-sans font-bold text-white tracking-tight">
+              ThreatAtlas Intelligence Engine
+            </h2>
+            <p className="text-gray-400 text-xs sm:text-sm max-w-lg mx-auto">
+              Real-time ingestion connecting multi-vector threat signals into one unified core
+            </p>
+          </div>
+          <div className="w-full">
+            <ATLASBeam />
+          </div>
+        </div>
+      </section>
+
 
 
       {/* ── Operational Intelligence Header ── */}
@@ -300,7 +323,7 @@ export default function App() {
             <span className="text-[11px] font-mono font-semibold text-brand-accent tracking-[0.2em] uppercase">Operational Intelligence</span>
           </div>
           <h2 className="text-4xl md:text-5xl lg:text-6xl font-sans font-bold text-white tracking-tight leading-[1.08] mb-4">
-            One platform. <span className="bg-gradient-to-r from-[#a855f7] via-[#8b3dff] to-[#3b1568] bg-clip-text text-transparent font-extrabold">Every threat answered.</span>
+            One platform. <span className="text-[#8b3dff] font-extrabold">Every threat answered.</span>
           </h2>
           <p className="text-gray-400 text-sm md:text-base leading-relaxed max-w-xl mx-auto">
             ATLAS replaces 10+ fragmented security tools. Triage IOCs, surveil the dark web, map adversarial TTPs, and run deep OSINT crawls.

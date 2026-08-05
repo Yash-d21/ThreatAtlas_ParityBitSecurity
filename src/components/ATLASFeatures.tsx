@@ -14,13 +14,10 @@ const ThreatMap = () => (
     {points.map((point, i) => (
       <circle key={i} cx={point.x} cy={point.y} r={0.32} fill="rgba(168,85,247,0.8)" />
     ))}
-    {/* Highlighted threat origin markers */}
-    <circle cx={86} cy={24} r={1.6} fill="#a855f7" opacity={1} />
-    <circle cx={86} cy={24} r={3.2} fill="#a855f7" opacity={0.4} />
-    <circle cx={52} cy={20} r={1.4} fill="#ef4444" opacity={1} />
-    <circle cx={52} cy={20} r={2.8} fill="#ef4444" opacity={0.4} />
-    <circle cx={103} cy={30} r={1.2} fill="#f59e0b" opacity={1} />
-    <circle cx={103} cy={30} r={2.5} fill="#f59e0b" opacity={0.4} />
+    {/* Highlighted threat origin markers for Canada, Dubai, and India */}
+    <circle cx={25} cy={14} r={1.6} fill="#a855f7" opacity={1} />
+    <circle cx={72} cy={25} r={1.4} fill="#ef4444" opacity={1} />
+    <circle cx={80} cy={24} r={1.5} fill="#f59e0b" opacity={1} />
   </svg>
 )
 
@@ -648,14 +645,24 @@ export function ATLASFeatures() {
                 viewport={{ once: true, margin: '-40px' }}
                 transition={{ duration: 0.45, delay: 0.1 }}
               >
-                <div className="flex items-center gap-2 mb-1.5">
-                  <span className="flex justify-center items-center size-5 rounded-full border border-white/10">
-                    <span className="size-3 rounded-full bg-[#8b3dff] animate-pulse" />
+                <div className="flex items-center justify-between gap-2 mb-1.5 w-5/6">
+                  <div className="flex items-center gap-2">
+                    <span className="flex justify-center items-center size-5 rounded-full border border-white/10">
+                      <span className="size-3 rounded-full bg-[#8b3dff] animate-pulse" />
+                    </span>
+                    <span className="text-gray-400 text-xs font-medium">Dark Forum</span>
+                    <span className="text-gray-600 text-xs">• 3 min ago</span>
+                  </div>
+                  <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-white/5 border border-white/10 text-gray-400">
+                    API: Tor Crawler v2
                   </span>
-                  <span className="text-gray-500 text-xs">Dark Forum · 3 min ago</span>
                 </div>
                 <div className="rounded-lg bg-white/5 border border-white/8 mt-1 w-5/6 p-3 text-xs text-gray-300">
-                  Selling 2.4M finance sector records — verified fresh. PM for sample.
+                  <p>Selling 2.4M finance sector records — verified fresh. PM for sample.</p>
+                  <div className="mt-2 pt-2 border-t border-white/5 flex items-center justify-between text-[10px] font-mono">
+                    <span className="text-gray-400">Source: <span className="text-[#c084fc]">BreachForums, Exploit.in, <span className="text-purple-300 font-semibold">and 12+ more</span></span></span>
+                    <span className="text-emerald-400 font-medium">Verified Stream</span>
+                  </div>
                 </div>
               </motion.div>
 
@@ -679,14 +686,24 @@ export function ATLASFeatures() {
                 viewport={{ once: true, margin: '-40px' }}
                 transition={{ duration: 0.45, delay: 0.6 }}
               >
-                <div className="flex items-center gap-2 mb-1.5">
-                  <span className="flex justify-center items-center size-5 rounded-full border border-white/10">
-                    <span className="size-2.5 rounded-full bg-red-500 animate-ping" />
+                <div className="flex items-center justify-between gap-2 mb-1.5 w-5/6">
+                  <div className="flex items-center gap-2">
+                    <span className="flex justify-center items-center size-5 rounded-full border border-white/10">
+                      <span className="size-2.5 rounded-full bg-red-500" />
+                    </span>
+                    <span className="text-gray-400 text-xs font-medium">Ransomware Leak Site</span>
+                    <span className="text-gray-600 text-xs">• 14 min ago</span>
+                  </div>
+                  <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-red-500/10 border border-red-500/20 text-red-400">
+                    API: DLS Ingestion Feed
                   </span>
-                  <span className="text-gray-500 text-xs">Ransomware Leak Site · 14 min ago</span>
                 </div>
                 <div className="rounded-lg bg-white/5 border border-white/8 mt-1 w-5/6 p-3 text-xs text-gray-300">
-                  Exfiltrated 180GB internal source repositories & API keys listed for auction.
+                  <p>Exfiltrated 180GB internal source repositories & API keys listed for auction.</p>
+                  <div className="mt-2 pt-2 border-t border-white/5 flex items-center justify-between text-[10px] font-mono">
+                    <span className="text-gray-400">Source: <span className="text-red-400">LockBit DLS, ALPHV, <span className="text-red-300 font-semibold">and 12+ more</span></span></span>
+                    <span className="text-red-400 font-medium">Critical Risk</span>
+                  </div>
                 </div>
               </motion.div>
 
@@ -711,7 +728,7 @@ export function ATLASFeatures() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: '-50px' }}
             transition={{ duration: 0.6 }}
-            className="col-span-2 border-t border-white/8 bg-gradient-to-br from-[#0d0720] via-[#07030e] to-[#04010a] p-6 sm:p-10 lg:p-14 overflow-hidden relative min-h-[420px] sm:min-h-[480px] lg:min-h-[520px] flex items-center"
+            className="col-span-2 border-t border-white/8 bg-[#08030f] p-6 sm:p-10 lg:p-14 overflow-hidden relative min-h-[420px] sm:min-h-[480px] lg:min-h-[520px] flex items-center"
           >
             {/* Left Content (Text & CTA) */}
             <div className="relative z-10 max-w-lg lg:max-w-xl space-y-6">
@@ -741,12 +758,12 @@ export function ATLASFeatures() {
               </div>
             </div>
 
-            {/* Right Side Image (Clean corner cut-off, no black box borders) */}
-            <div className="absolute top-6 sm:top-10 lg:top-12 -right-8 sm:-right-12 md:-right-16 lg:-right-20 bottom-0 w-[55%] sm:w-[58%] md:w-[60%] lg:w-[62%] h-[calc(100%-1.5rem)] sm:h-[calc(100%-2.5rem)] overflow-hidden pointer-events-none">
+            {/* Right Side Image (Clean borderless screen blend - no laptop bezel or black box background) */}
+            <div className="absolute top-6 sm:top-10 lg:top-12 -right-8 sm:-right-12 md:-right-16 lg:-right-20 bottom-0 w-[55%] sm:w-[58%] md:w-[60%] lg:w-[62%] h-[calc(100%-1.5rem)] sm:h-[calc(100%-2.5rem)] overflow-hidden pointer-events-none [mask-image:linear-gradient(to_left,black_75%,transparent_100%)]">
               <img
                 src={matrixShowcase}
                 alt="Bulk Interception Monitoring Center & Link Analysis"
-                className="w-full h-full object-cover object-left-top rounded-tl-2xl"
+                className="w-full h-full object-cover object-[3.5%_4.5%] scale-[1.2] origin-top-left rounded-tl-2xl opacity-95 shadow-2xl"
               />
             </div>
           </motion.div>

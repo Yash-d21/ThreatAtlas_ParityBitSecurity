@@ -37,7 +37,7 @@ export default function EnterpriseReady() {
 
               {/* Headline */}
               <h2 className="text-4xl sm:text-5xl lg:text-6xl font-sans font-bold text-white tracking-tight leading-[1.08]">
-                Built for modern <span className="bg-gradient-to-r from-[#a855f7] via-[#8b3dff] to-[#3b1568] bg-clip-text text-transparent">Security Operations.</span>
+                Built for modern <span className="text-[#8b3dff]">Security Operations.</span>
               </h2>
 
               {/* Description Sub-copy */}
@@ -115,8 +115,8 @@ export default function EnterpriseReady() {
             {/* Server Room Background Image (Seamless edge blending, no rounded box, no borders) */}
             <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none">
               <img
-                src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1200&q=80"
-                alt="Datacenter Server Infrastructure"
+                src="/cyber-shield.png"
+                alt="Cyber Security Shield Infrastructure"
                 className="w-full h-full object-cover opacity-50 filter brightness-90 contrast-115 pointer-events-none"
               />
               {/* Seamless edge gradients into section background */}
